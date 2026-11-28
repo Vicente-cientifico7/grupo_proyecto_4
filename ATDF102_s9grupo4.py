@@ -4,6 +4,8 @@
 
 
 # Variables iniciales
+
+#variable_oficina = [id_oficina,Dirección,Gerente,Agente de venta]
 variable_oficina = ["id_oficina:","Dirección:","Gerente:","Agente de venta:"]
 
 oficinas = [[1,"Estación Central","Carlos Pachenco","Fernando Lopez"],
@@ -12,6 +14,8 @@ oficinas = [[1,"Estación Central","Carlos Pachenco","Fernando Lopez"],
 oficina_nueva = [] #Espacio vacío para nueva oficina
 total_oficinas = 2
 
+#variable_inmueble_tipo1 = [id_inmueble,Tipo: Vivienda,Subtipo: Casa/Departamento,Estado: usada/nueva,Dirección:[avenida o calle,número,comuna],Superficie(m^2),Tasa de tasación(UF),Número de habitaciones,Número de baños,Número de cocinas,Características específicas:[]]
+#variable_inmueble_tipo2 = [id_inmueble,Tipo: Bodega/Local comercial,Dirección:[avenida o calle,número,comuna],Superficie(m^2),Tasa de tasación(UF),Número de puertas de acceso,¿Tiene ventanas?: Si/No,Estructura: acondicionado/planta libre]
 variable_inmueble_tipo1 =["id_inmueble:","Tipo:","Subtipo:","Estado:","Dirección:","Superficie(m^2):","Tasa de tasación(UF):","Número de habitaciones:","Número de baños:","Número de cocinas:","Características específicas:"]
 variable_inmueble_tipo2 = ["id_inmueble:","Tipo:","Dirección:","Superficie(m^2):","Tasa de tasación(UF):","Número de puertas de acceso:","¿Tiene ventanas?:","Estructura:"]
 
@@ -20,6 +24,7 @@ inmuebles_tipo2 = [[2,"Bodega",["Calle Alonso de Córdova",5870,"Las Condes"],95
 inmueble_nuevo = [] #Espacio vacío para agregar nuevo inmueble
 total_inmueble = 2
 
+#variable_contrato = [id_contrato,Nombre del propietario,RUT,Número de teléfono (máximo 3): [],Fecha del contrato:[día,mes,año],Plazo del contrato: en meses o indefinido]
 variable_contrato = ["id_contrato:","Nombre del propietario:","RUT:","Número de teléfono:","Fecha del contrato:","Plazo del contrato:"]
 
 contratos = [[1,"Sebastián Ignacio Valdés Rojas","14903221K",[56223456789,56221454508],[15,1,2026],12],
@@ -28,6 +33,7 @@ contratos = [[1,"Sebastián Ignacio Valdés Rojas","14903221K",[56223456789,5622
 contrato_nuevo = [] #Espacio vacío para agregar nuevo contrato del propietario
 total_contratos = 2
 
+#variable_cliente_exclusividad = [id_cliente,Nombre del cliente,id_oficina,id_inmueble,Tipo de contrato: Exclusividad,Monto 0.5% (UF): Solo si tiene exclusividad, sino, queda 'denegado',Tipo de operación: Arriendo/Venta,Fecha de visita a la oficina: [día,mes,año],Comentarios: []]
 variable_cliente= ["id_cliente:","Nombre del cliente:","id_oficina:","id_inmueble:","Tipo de contrato:", "Exclusividad:","Monto 0.5% (UF):","Tipo de operación:","Fecha de visita a la oficina:","Comentarios:"]
 
 clientes = [[1,"Benjamin Nicolas Castro Rojas",1,2,"Exclusividad",8.85,"Arriendo",[13,2,2025],[]],
@@ -138,6 +144,95 @@ while True:
 
             elif tipo_consulta == 1:
                 
+                if num_consulta == 1:
+                    print("Especifique la variable 'dirección': ")
+                    direccion = input()
+
+                    oficinas_especificadas = []
+
+                    for fila in oficina:
+                        if fila[1] == direccion:
+                            oficinas_especificadas.append(fila)
+
+                    if oficinas_especificadas == []:
+                        print("No hay ningúna oficina con esa dirección.")
+                    else:
+                        consultar(variable_oficina,oficinas_especificadas)
+
+                elif num_consulta == 2:
+
+                    ivp = []
+                    while True:
+                        print("Especifique la variable 'tipo': ")
+                        print("0. Vivienda")
+                        print("1. Bodega/local comercial")
+                        tipo = int(input("Escoja una de las opciones:"))
+
+                        if tipo == 0:
+                            print ("¿Quiere especificar también el subtipo de vivienda?:")
+                            print("0. Si")
+                            print("1. No")
+                            afirmacion = int(input("Escoja una de las opciones:"))
+                            if afirmacion == 0:
+                                print ("Especifica el subtipo de vivienda:")
+                                print("0. Casa")
+                                print("1. Departamento")
+                                subtipo_especificado = int(input("Escoja una de las opciones:"))
+
+                                if subtipo_especificado == 0:
+                                    for fila in inmuebles_tipo1:
+                                        if fila[2] == "Casa":
+                                            ivp.append(fila)
+                                    if ivp == []:
+                                        print("No hay inmuebles con esa especificación.")        
+                                elif subtipo_especificado == 1:
+                                    for fila in inmuebles_tipo1:
+                                        if fila[2] == "Departamento":
+                                            ivp.append(fila)
+                                    if ivp == []:
+                                        print("No hay inmuebles con esa especificación.") 
+                                consultar(variable_inmueble_tipo1,ivp)
+
+                            elif afirmacion == 1:
+                                consultar(variable_inmueble_tipo1,inmuebles_tipo1)
+
+                            break
+                        elif tipo == 1:
+                            print ("¿Quiere especificar también si el inmueble es una bodega o un local comercial?:")
+                            print("0. Si")
+                            print("1. No")
+                            afirmacion = int(input("Escoja una de las opciones:"))
+                            if afirmacion == 0:
+                                print ("Especifica el subtipo de vivienda:")
+                                print("0. Bodega")
+                                print("1. Local comercial")
+                                subtipo_especificado = int(input("Escoja una de las opciones:"))
+
+                                if subtipo_especificado == 0:
+                                    for fila in inmuebles_tipo2:
+                                        if fila[1] == "Bodega":
+                                            ivp.append(fila)
+                                    if ivp == []:
+                                        print("No hay inmuebles con esa especificación.")        
+                                elif subtipo_especificado == 1:
+                                    for fila in inmuebles_tipo2:
+                                        if fila[1] == "Local comercial":
+                                            ivp.append(fila)
+                                    if ivp == []:
+                                        print("No hay inmuebles con esa especificación.") 
+                                consultar(variable_inmueble_tipo2,ivp)
+
+                            elif afirmacion == 1:
+                                consultar(variable_inmueble_tipo2,inmuebles_tipo2)
+                            break
+
+                elif num_consulta == 3:
+                    print("Contratos registrados:")
+                    consultar(variable_contrato,contratos)
+
+                elif num_consulta == 4:
+                    print("Clientes registrados:")
+                    consultar(variable_cliente,clientes)
 
 
             elif tipo_consulta == 2:

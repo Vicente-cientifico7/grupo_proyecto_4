@@ -4,24 +4,36 @@
 
 
 # Variables iniciales
-oficina1 = "Dirección: Estación Central\nGerente: Carlos Pachenco\nAgente de venta: Fernando Lopez"
-oficina2 = "Dirección: El bosque\nGerente: Nicolas Andaluz\nAgente de venta: Roberto Paredes"
-oficina3 = "" #Espacio vacío para nueva oficina
+variable_oficina = ["id_oficina:","Dirección:","Gerente:","Agente de venta:"]
+
+oficinas = [[1,"Estación Central","Carlos Pachenco","Fernando Lopez"],
+            [2,"El bosque","Nicolas Andaluz","Roberto Paredes"]
+            ]
+oficina_nueva = [] #Espacio vacío para nueva oficina
 total_oficinas = 2
 
-inmueble1 = "Tipo: vivienda usada (departamento)\nDirección: Avenida Vitacura 4380, Vitacura\nSuperficie: 120 m^2\nTasa de tasación: 540 UF\nNúmero de habitaciones: 4\nNúmero de baños: 1\nNúmero de cocinas: 1\nCaracterísticas específicas: ||"
-inmueble2 = "Tipo: bodega\nDirección: Calle Alonso de Córdova 5870, Las Condes\nSuperficie: 95 m^2\nTasa de tasación: 1770 UF\nNúmero de puertas de acceso: 2\n¿Tiene ventanas?: Si\nEstructura: acondicionado"
-inmueble3 = "" #Espacio vacío para agregar nuevo inmueble
+variable_inmueble_tipo1 =["id_inmueble:","Tipo:","Subtipo:","Estado:","Dirección:","Superficie(m^2):","Tasa de tasación(UF):","Número de habitaciones:","Número de baños:","Número de cocinas:","Características específicas:"]
+variable_inmueble_tipo2 = ["id_inmueble:","Tipo:","Dirección:","Superficie(m^2):","Tasa de tasación(UF):","Número de puertas de acceso:","¿Tiene ventanas?:","Estructura:"]
+
+inmuebles_tipo1 = [[1,"Vivienda","Departamento","Usada",["Avenida Vitacura",4380,"Vitacura"],120,540,4,2,1,[]]]
+inmuebles_tipo2 = [[2,"Bodega",["Calle Alonso de Córdova",5870,"Las Condes"],95,1770,2,"Si","acondicionado"]]
+inmueble_nuevo = [] #Espacio vacío para agregar nuevo inmueble
 total_inmueble = 2
 
-contrato1 = "Nombre del propietario: Sebastián Ignacio Valdés Rojas\nRut: 14903221K\nNúmero de teléfono: |+56223456789|+56221454508|\nFecha del contrato: 15 01 2026\nPlazo del contrato: 12 meses"
-contrato2 = "Nombre del propietario: Rodrigo Esteban Castillo Navarro\nRut: 108563415\nNúmero de teléfono: |+56227119034|\nFecha del contrato: 23 02 2025\nPlazo del contrato: indefinido"
-contrato3 = "" #Espacio vacío para agregar nuevo contrato del propietario
+variable_contrato = ["id_contrato:","Nombre del propietario:","RUT:","Número de teléfono:","Fecha del contrato:","Plazo del contrato:"]
+
+contratos = [[1,"Sebastián Ignacio Valdés Rojas","14903221K",[56223456789,56221454508],[15,1,2026],12],
+            [2,"Rodrigo Esteban Castillo Navarro","108563415",[56227119034],[23,2,2025],"indefinido"]
+            ]
+contrato_nuevo = [] #Espacio vacío para agregar nuevo contrato del propietario
 total_contratos = 2
 
-cliente1 = "Nombre del cliente: Benjamin Nicolas Castro Rojas\nNúmero de oficina: 1\nNúmero de inmueble: 2\nTipo de contrato: Exclusividad\nMonto 0.5%: 8.85 UF\nTipo de operación: Arriendo\nFecha de visita: 13 02 2025\nComentario: ||"
-cliente2 = "Nombre del cliente: Sarah Fernanda Flores Valdez\nNúmero de oficina: 2\nNúmero de inmueble: 1\nTipo de contrato: Sin exclusividad\nTipo de operación: Venta\nFecha de visita: 15 11 2025\nComentario: |La casa debe ser amarilla|"
-cliente3 = "" #Espacio vacío para agregar nuevo cliente
+variable_cliente= ["id_cliente:","Nombre del cliente:","id_oficina:","id_inmueble:","Tipo de contrato:", "Exclusividad:","Monto 0.5% (UF):","Tipo de operación:","Fecha de visita a la oficina:","Comentarios:"]
+
+clientes = [[1,"Benjamin Nicolas Castro Rojas",1,2,"Exclusividad",8.85,"Arriendo",[13,2,2025],[]],
+            [2,"Sarah Fernanda Flores Valdez",2,1,"Sin exclusividad","Denegado","Venta",[15,11,2025],["La casa debe ser amarilla"]]
+            ]
+cliente_nuevo = [] #Espacio vacío para agregar nuevo cliente
 total_visitas = 2
 
 
@@ -42,6 +54,17 @@ comisión_gerente = 0.1
 comisión_agente = 0.3
 comisión_venta = 0.3
 
+#-----------------------------
+#Funciones
+#-----------------------------
+
+#Vizualizar la consulta de uno o más filas:
+
+def consultar(grupo,datos):
+    for fila in datos:
+        for p in range(len(grupo)):
+            print(grupo[p],fila[p])
+        print()
 
 #-----------------------------
 #Menú principal
@@ -67,66 +90,60 @@ while True:
             print("......................................................")
             print("Menú de consulta de datos:")
             print("......................................................")
-            print("Escoja una de las siguientes opciones:")
-            print("1. Consultar oficinas registradas")
-            print("2. Consultar inmuebles registrados")
-            print("3. Consultar contratos de propietarios registrados")
-            print("4. Consultar las visitas de clientes registrados")
+            print("Escoja la opción del tipo de consulta sobre el grupo escogído:")
+            print("1. Ver todos los datos del grupo")
+            print("2. Ver un conjunto de filas específico de un grupo")
+            print("3. Ver 1 fila específica")
             print("0. Volver al menú principal")
 
-            llave_secundaria_consulta = int(input("Seleccione la opción que desea: "))
+            tipo_consulta = int(input("Seleccione una opción: "))
 
-            if llave_secundaria_consulta == 1:
-            #Consultar la oficina
-                ox = 0
-                while ox <= total_oficinas:
-                    if ox == 1:
-                        print("1:\n",oficina1)
-                    elif ox == 2:
-                        print("2:\n",oficina2)
-                    elif ox == 3:
-                        print("3:\n", oficina3)
-                    ox = ox + 1
-
-            elif llave_secundaria_consulta == 2:
-            #Consultar inmueble
-                ix = 0
-                while ix <= total_inmueble:
-                    if ix == 1:
-                        print("1:\n",inmueble1)
-                    elif ix == 2:
-                        print("2:\n",inmueble2)
-                    elif ix == 3:
-                        print("3:\n", inmueble3)
-                    ix = ix + 1
-
-            elif llave_secundaria_consulta == 3:
-            #Consultar contrato del propietario del inmueble
-                cx = 0
-                while cx <= total_contratos:
-                    if cx == 1:
-                        print("1:\n",contrato1)
-                    elif cx == 2:
-                        print("2:\n",contrato2)
-                    elif cx == 3:
-                        print("3:\n", contrato3)
-                    cx = cx + 1
-
-            elif llave_secundaria_consulta == 4:
-            #Consultar la visita del cliente
-                vx = 0
-                while vx <= total_visitas:
-                    if vx == 1:
-                        print("1:\n",cliente1)
-                    elif vx == 2:
-                        print("2:\n",cliente2)
-                    elif vx == 3:
-                        print("3:\n", cliente3)
-                    vx = vx + 1
-
-            elif llave_secundaria_consulta == 0:
-            #Volver al menú principal
+            if tipo_consulta == 0:
+                print("Volviendo al menu principal.")
                 break
+            elif tipo_consulta != 0 or tipo_consulta != 1 or tipo_consulta != 2 or tipo_consulta != 3:
+                print("La opción es inválida, inténtelo de nuevo")
+                continue
+
+            while True:
+                print("Escoja la opción para elegir uno de los grupos a consultar:")
+                print("1. Consultar oficinas registradas")
+                print("2. Consultar inmuebles registrados")
+                print("3. Consultar contratos de propietarios registrados")
+                print("4. Consultar las visitas de clientes registrados")
+                print("0. Volver a la selección de consultas")
+                num_consulta = int(input("Seleccione una opción: "))
+                if num_consulta == 0:
+                    break
+                elif num_consulta != 0 or num_consulta != 1 or num_consulta != 2 or num_consulta != 3 or num_consulta != 4:
+                    print("La opción es inválida, inténtelo de nuevo")
+                continue
+
+            if tipo_consulta == 0:
+                if num_consulta == 1:
+                    print("Oficinas registradas:")
+                    consultar(variable_oficina,oficinas)
+                elif num_consulta == 2:
+                    print("Inmuebles registrados:")
+                    consultar(variable_inmueble_tipo1,inmuebles_tipo1)
+                    consultar(variable_inmueble_tipo2,inmuebles_tipo2)
+
+                elif num_consulta == 3:
+                    print("Contratos registrados:")
+                    consultar(variable_contrato,contratos)
+
+                elif num_consulta == 4:
+                    print("Clientes registrados:")
+                    consultar(variable_cliente,clientes)
+
+            elif tipo_consulta == 1:
+                
+
+
+            elif tipo_consulta == 2:
+
+
+
             else:
                 print("Opción de consulta no válida.")
 

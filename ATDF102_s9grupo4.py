@@ -1,5 +1,5 @@
 #-----------------------------
-#Avance 3
+#Avance 4
 #-----------------------------
 
 
@@ -33,8 +33,8 @@ contratos = [[1,"Sebastián Ignacio Valdés Rojas","14903221K",[56223456789,5622
 contrato_nuevo = [] #Espacio vacío para agregar nuevo contrato del propietario
 total_contratos = 2
 
-#variable_cliente_exclusividad = [id_cliente,Nombre del cliente,id_oficina,id_inmueble,Tipo de contrato: Exclusividad,Monto 0.5% (UF): Solo si tiene exclusividad, sino, queda 'denegado',Tipo de operación: Arriendo/Venta,Fecha de visita a la oficina: [día,mes,año],Comentarios: []]
-variable_cliente= ["id_cliente:","Nombre del cliente:","id_oficina:","id_inmueble:","Tipo de contrato:", "Exclusividad:","Monto 0.5% (UF):","Tipo de operación:","Fecha de visita a la oficina:","Comentarios:"]
+#variable_cliente_exclusividad = [id_cliente,Nombre del cliente,id_oficina,id_inmueble,Tipo de contrato: Exclusividad/Sin exclusividad,Monto 0.5% (UF): Solo si tiene exclusividad, sino, queda 'denegado',Tipo de operación: Arriendo/Venta,Fecha de visita a la oficina: [día,mes,año],Comentarios: []]
+variable_cliente= ["id_cliente:","Nombre del cliente:","id_oficina:","id_inmueble:","Tipo de contrato:","Monto 0.5% (UF):","Tipo de operación:","Fecha de visita a la oficina:","Comentarios:"]
 
 clientes = [[1,"Benjamin Nicolas Castro Rojas",1,2,"Exclusividad",8.85,"Arriendo",[13,2,2025],[]],
             [2,"Sarah Fernanda Flores Valdez",2,1,"Sin exclusividad","Denegado","Venta",[15,11,2025],["La casa debe ser amarilla"]]
@@ -72,6 +72,69 @@ def consultar(grupo,datos):
             print(grupo[p],fila[p])
         print()
 
+# Pregunta de Sí (0) o No (1) con validación:
+def preguntar_si_no(mensaje):
+    while True:
+        print(mensaje)
+        print("0. No")
+        print("1. Sí")
+        op = int(input("Escoja una opción: "))
+        if op == 1:
+            return True
+        elif op == 0:
+            return False
+        else:
+            print("Opción inválida, solo se acepta 1 o 0.")
+
+# Elegir entre dos valores de texto (0 o 1) con validación:
+def elegir_dos_opciones(mensaje, opcion_0, opcion_1):
+    while True:
+        print(mensaje)
+        print("0.", opcion_0)
+        print("1.", opcion_1)
+        op = int(input("Escoja una de las opciones: "))
+        if op == 0:
+            return opcion_0
+        elif op == 1:
+            return opcion_1
+        else:
+            print("Opción inválida, solo se acepta 0 o 1, inténtelo denuevo")
+
+# Pedir una fecha y devolverla como lista:
+def pedir_fecha(contexto):
+    dia = int(input("Ingrese el día " + contexto + ": "))
+    mes = int(input("Ingrese el mes " + contexto + ": "))
+    anio = int(input("Ingrese el año " + contexto + ": "))
+    return [dia, mes, anio]
+
+# Filtrar filas entorno a 1 variable:
+def filtrar_filas(grupo,posicion_variable_interes):
+    resultados = []
+    for fila in grupo:
+        if fila [posicion_variable_interes[0]] == posicion_variable_interes[1]:
+            resultados.append(fila)
+
+    if resultados == []:
+        print("No se encuentran filas con esta especificación.")
+    return resultados
+
+# Filtrar filas entorno a más de 1 variable:
+def filtrar_filas_mv(grupo, posicion_variable_interes):
+    resultados = []
+    for fila in grupo:
+        cumple_todas_variables = True
+
+        for f in posicion_variable_interes:
+            if fila [f[0]] != f[1]:
+                cumple_todas_variables = False
+
+        if cumple_todas_variables:
+            resultados.append(fila)
+
+    if resultados == []:
+        print("No se encuentran filas con esta especificación.")
+    return resultados
+
 #-----------------------------
 #Menú principal
 #-----------------------------
@@ -107,7 +170,7 @@ while True:
             if tipo_consulta == 0:
                 print("Volviendo al menu principal.")
                 break
-            elif tipo_consulta != 0 or tipo_consulta != 1 or tipo_consulta != 2 or tipo_consulta != 3:
+            elif tipo_consulta != 0 and tipo_consulta != 1 and tipo_consulta != 2 and tipo_consulta != 3:
                 print("La opción es inválida, inténtelo de nuevo")
                 continue
 
@@ -123,9 +186,9 @@ while True:
                     break
                 elif num_consulta != 0 or num_consulta != 1 or num_consulta != 2 or num_consulta != 3 or num_consulta != 4:
                     print("La opción es inválida, inténtelo de nuevo")
-                continue
 
-            if tipo_consulta == 0:
+            #Ver todas las filas de un grupo específico de datos
+            if tipo_consulta == 1:
                 if num_consulta == 1:
                     print("Oficinas registradas:")
                     consultar(variable_oficina,oficinas)
@@ -141,103 +204,96 @@ while True:
                 elif num_consulta == 4:
                     print("Clientes registrados:")
                     consultar(variable_cliente,clientes)
-
-            elif tipo_consulta == 1:
                 
-                if num_consulta == 1:
-                    print("Especifique la variable 'dirección': ")
-                    direccion = input()
-
-                    oficinas_especificadas = []
-
-                    for fila in oficina:
-                        if fila[1] == direccion:
-                            oficinas_especificadas.append(fila)
-
-                    if oficinas_especificadas == []:
-                        print("No hay ningúna oficina con esa dirección.")
-                    else:
-                        consultar(variable_oficina,oficinas_especificadas)
-
-                elif num_consulta == 2:
-
-                    ivp = []
-                    while True:
-                        print("Especifique la variable 'tipo': ")
-                        print("0. Vivienda")
-                        print("1. Bodega/local comercial")
-                        tipo = int(input("Escoja una de las opciones:"))
-
-                        if tipo == 0:
-                            print ("¿Quiere especificar también el subtipo de vivienda?:")
-                            print("0. Si")
-                            print("1. No")
-                            afirmacion = int(input("Escoja una de las opciones:"))
-                            if afirmacion == 0:
-                                print ("Especifica el subtipo de vivienda:")
-                                print("0. Casa")
-                                print("1. Departamento")
-                                subtipo_especificado = int(input("Escoja una de las opciones:"))
-
-                                if subtipo_especificado == 0:
-                                    for fila in inmuebles_tipo1:
-                                        if fila[2] == "Casa":
-                                            ivp.append(fila)
-                                    if ivp == []:
-                                        print("No hay inmuebles con esa especificación.")        
-                                elif subtipo_especificado == 1:
-                                    for fila in inmuebles_tipo1:
-                                        if fila[2] == "Departamento":
-                                            ivp.append(fila)
-                                    if ivp == []:
-                                        print("No hay inmuebles con esa especificación.") 
-                                consultar(variable_inmueble_tipo1,ivp)
-
-                            elif afirmacion == 1:
-                                consultar(variable_inmueble_tipo1,inmuebles_tipo1)
-
-                            break
-                        elif tipo == 1:
-                            print ("¿Quiere especificar también si el inmueble es una bodega o un local comercial?:")
-                            print("0. Si")
-                            print("1. No")
-                            afirmacion = int(input("Escoja una de las opciones:"))
-                            if afirmacion == 0:
-                                print ("Especifica el subtipo de vivienda:")
-                                print("0. Bodega")
-                                print("1. Local comercial")
-                                subtipo_especificado = int(input("Escoja una de las opciones:"))
-
-                                if subtipo_especificado == 0:
-                                    for fila in inmuebles_tipo2:
-                                        if fila[1] == "Bodega":
-                                            ivp.append(fila)
-                                    if ivp == []:
-                                        print("No hay inmuebles con esa especificación.")        
-                                elif subtipo_especificado == 1:
-                                    for fila in inmuebles_tipo2:
-                                        if fila[1] == "Local comercial":
-                                            ivp.append(fila)
-                                    if ivp == []:
-                                        print("No hay inmuebles con esa especificación.") 
-                                consultar(variable_inmueble_tipo2,ivp)
-
-                            elif afirmacion == 1:
-                                consultar(variable_inmueble_tipo2,inmuebles_tipo2)
-                            break
-
-                elif num_consulta == 3:
-                    print("Contratos registrados:")
-                    consultar(variable_contrato,contratos)
-
-                elif num_consulta == 4:
-                    print("Clientes registrados:")
-                    consultar(variable_cliente,clientes)
-
-
+            #Ver un conjunto de filas específico de un cierto grupo
             elif tipo_consulta == 2:
+                # Oficinas
 
+                if num_consulta == 1:
+                    direccion = input("Especifique la variable 'Dirección': ")
+                    con_var= [1,direccion]
+                    d_e = filtrar_filas(oficinas,con_var)
+                    consultar(variable_oficina,d_e)
 
+                # Inmuebles
+                elif num_consulta == 2:
+                    tipo = elegir_dos_opciones("Especifique la variable 'tipo':","Vivienda","Bodega/Local comercial")
+
+                    if tipo == "Vivienda":
+                        if preguntar_si_no("¿Quiere especificar también el subtipo de vivienda?"):
+                            subtipo = elegir_dos_opciones("Especifique el subtipo de vivienda:","Casa","Departamento")
+                            con_var = [2,subtipo]
+                            d_e = filtrar_filas(inmuebles_tipo1,con_var)
+                            consultar(variable_inmueble_tipo1,d_e)
+                        else:
+                            consultar(variable_inmueble_tipo1, inmuebles_tipo1)
+
+                    elif tipo == "Bodega" or tipo == "Local comercial":
+                        if preguntar_si_no("¿Quiere especificar también si el inmueble es una bodega o un local comercial?"):
+                            subtipo = elegir_dos_opciones("Especifique el tipo de inmueble comercial:","Bodega","Local comercial")
+                            con_var = [1,subtipo]
+                            d_e = filtrar_filas(inmuebles_tipo2,con_var)
+                            consultar(variable_inmueble_tipo2,d_e)
+                        else:
+                            consultar(variable_inmueble_tipo2, inmuebles_tipo2)
+
+                # Contratos
+                elif num_consulta == 3:
+                    while True:
+                        filtros = []
+                        print("Seleccione al menos 1 variable para filtrar los contratos:")
+
+                        if preguntar_si_no("¿Desea filtrar por 'Nombre del propietario'?"):
+                            nombre = input("Especifique el 'Nombre del propietario': ")
+                            filtros.append([1, nombre])
+
+                        if preguntar_si_no("¿Desea filtrar por 'Fecha del contrato'?"):
+                            fecha = pedir_fecha("del contrato")
+                            filtros.append([4, fecha])
+
+                        if filtros != []:
+                            break
+                        else:
+                            print("Debe seleccionar al menos 1 variable. Inténtelo nuevamente.")
+
+                    d_e = filtrar_filas_mv(contratos,filtros)
+                    consultar(variable_contrato,d_e)
+
+                # Clientes
+                elif num_consulta == 4:
+                    while True:
+                        filtros = []
+                        print("Seleccione al menos 1 variable para filtrar las visitas de clientes:")
+
+                        if preguntar_si_no("¿Desea filtrar por 'Nombre del cliente'?"):
+                            nombre = input("Ingrese el nombre del cliente: ")
+                            filtros.append([1, nombre])
+
+                        if preguntar_si_no("¿Desea filtrar por 'id_inmueble'?"):
+                            id_inm = int(input("Ingrese el ID del inmueble: "))
+                            filtros.append([3, id_inm])
+
+                        if preguntar_si_no("¿Desea filtrar por 'Tipo de contrato'?"):
+                            contrato = elegir_dos_opciones("Especifique el tipo de contrato:","Exclusividad","Sin exclusividad")
+                            filtros.append([4, contrato])
+
+                        if preguntar_si_no("¿Desea filtrar por 'Tipo de operación'?"):
+                            operacion = elegir_dos_opciones("Especifique el tipo de operación:","Venta","Arriendo")
+                            filtros.append([6, operacion])
+
+                        if preguntar_si_no("¿Desea filtrar por 'Fecha de visita'?"):
+                            fecha = pedir_fecha("de visita")
+                            filtros.append([7, fecha])
+
+                        if filtros != []:
+                            break
+                        else:
+                            print("Debe seleccionar al menos 1 variable. Inténtelo nuevamente.")
+
+                    d_e = filtrar_filas_mv(clientes,filtros)
+                    consultar(variable_cliente,d_e)
+
+            elif tipo_consulta == 3:
 
             else:
                 print("Opción de consulta no válida.")
@@ -345,9 +401,8 @@ while True:
                 else:
                     print("Se alcanzó la máxima capacidad de inmuebles (3). No se puede agregar más.")
 
-
+            #Nuevo contrato
             elif llave_secundaria_registrar == 3:
-                #Nuevo contrato
                 if total_contratos < 3:
                     numero_c = 0
                     while numero_c <=total_contratos:

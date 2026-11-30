@@ -63,7 +63,6 @@ comisión_venta = 0.3
 #-----------------------------
 
 #Vizualizar la consulta de uno o más filas:
-
 def consultar(grupo,datos):
     for fila in datos:
         for p in range(len(grupo)):
@@ -124,7 +123,6 @@ def filtrar_filas_mv(grupo, posicion_variable_interes):
     resultados = []
     for fila in grupo:
         cumple_todas_variables = True
-
         for f in posicion_variable_interes:
             if fila [f[0]] != f[1]:
                 cumple_todas_variables = False
@@ -145,9 +143,25 @@ def acceso_ingresar(total_grupox,max_grupo,grupo):
         return False
 
 #Ingresar un id de otro grupo para una nueva fila de clientes
-
 def ingresar_id(grupo):
     return len(grupo) + 1
+
+#Ingresar el id disponible de un cierto grupo para las filas de clientes
+def elegir_id(mensaje, grupo):
+    while True:
+        print(mensaje)
+        for i in grupo:
+            print(i[0])
+        id_seleccionado = int(input())
+        if id_seleccionado <= len(grupo):
+            return id_seleccionado
+        else:
+            print("Opción inválida, solo los números disponibles, inténtelo denuevo")
+
+#Determinar ciertos parametros de reporte ingresos
+def para_ing(parametros,mensaje):
+    print("Ingresos totales de",mensaje + ":",sum(parametros))
+    return [sum(parametros),mensaje,True]
 
 #-----------------------------
 #Menú principal
@@ -583,17 +597,17 @@ while True:
 
                     nombre_cliente = input("Ingrese nombre completo del cliente: ")
 
-                    oficina_visitar = ingresar_id(oficinas)
+                    oficina_visitar = elegir_id("Ingrese el id disponible de la oficina que el cliente visito:",oficinas)
 
                     inmueble_elegir = elegir_opciones("Especifique el tipo de inmueble que el cliente le interesa:",["Vivienda","Bodega/Local comercial"])
 
                     if inmueble_elegir == "Vivienda":
                     
-                        t_i = inmuebles_tipo1
+                        t_i = elegir_id("Ingrese el id disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo1)
 
                     else:
                     
-                        t_i = inmuebles_tipo2
+                        t_i = elegir_id("Ingrese el id disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo2)
 
                     inmueble_interes = ingresar_id(t_i)
 
@@ -650,121 +664,94 @@ while True:
     #Solicitar reporte de ventas o arriendos
     elif opcion_principal == 3:
 
-        ingreso = total_ventas_casas + total_arriendos_casa + total_ventas_depto + total_arriendos_depto + total_ventas_bodega + total_arriendos_bodega + total_ventas_local + total_arriendos_local
-        fuente_ingresos = "todos los inmuebles"
-
         while True:
 
             total_casa = total_ventas_casas + total_arriendos_casa
             total_depto = total_ventas_depto + total_arriendos_depto
             total_bodega = total_ventas_bodega + total_arriendos_bodega
             total_local = total_ventas_local + total_arriendos_local
-            
+
             print("Solicitud de reportabilidad")
             print("")
 
             print("Seleccione el reporte que desea visualizar: ")
             print("")
             
-            print("1. Total de ingresos: ")
-            print("2. Total de ingresos por ventas: ")
-            print("3. Total de ingresos por arriendo: ")
-            print("4. Ingresos de la oficina: ")
-            print("0. Volver al menú principal.")
-            print("")
-            opcion_reporte = int(input("Alternativa seleccionada: "))
-            print("")
-            
-            if opcion_reporte == 1:
-                ingreso = total_casa + total_depto + total_bodega + total_local
-                fuente_ingresos = "todos los inmuebles"
-                print("Los ingresos totales son: ",ingreso)
+            opcion_reporte = elegir_opciones("Seleccione el reporte que desea visualizar:",["Volver al menú principal","Total de ingresos","Total de ingresos por ventas","Total de ingresos por arriendo","Ingresos de la oficina"])
 
-            elif opcion_reporte == 2:
-                print("Seleccione el reporte a visualizar: ")
-                print("")
-                print("1. Total de ventas globales")
-                print("2. Total de ventas en casas")
-                print("3. Total de ventas en departamentos")
-                print("4. Total de ventas en bodegas")
-                print("5. Total de ventas en locales comerciales")
-                alternativa_reporte = int(input("Alternativa seleccionada: "))
-                
-                if alternativa_reporte == 1:
-                    ingreso = total_ventas_casas + total_ventas_depto + total_ventas_bodega + total_ventas_local
-                    fuente_ingresos = "todos los inmuebles vendidos"
-
-                    print("Ingresos totales en ventas: ",ingreso)
-
-                elif alternativa_reporte == 2:
-                    ingreso = total_ventas_casas
-                    fuente_ingresos = "las ventas de casas"
-                    print("Ingresos totales en ventas de casas: ",ingreso)
-
-                elif alternativa_reporte == 3:
-                    ingreso = total_ventas_depto
-                    fuente_ingresos = "las ventas de departamentos"
-                    print("Ingresos totales en ventas de departamentos: ",ingreso)
-
-                elif alternativa_reporte == 4:
-                    ingreso = total_ventas_bodega
-                    fuente_ingresos = "las ventas de bodegas"
-                    print("Ingresos totales en ventas de bodegas: ",ingreso)
-
-                elif alternativa_reporte == 5:
-                    ingreso = total_ventas_local
-                    fuente_ingresos = "las ventas de locales comerciales"
-                    print("Ingresos totales en ventas de locales comerciales: ",ingreso)
-            
-            elif opcion_reporte == 3:
-                print("Seleccione el reporte a visualizar: ")
-                print("")
-                print("1. Total de arriendos globales")
-                print("2. Total de arriendo en casas")
-                print("3. Total de arriendo en departamentos")
-                print("4. Total de arriendo en bodegas")
-                print("5. Total de arriendo en locales comerciales")
-                alternativa_reporte = int(input("Alternativa seleccionada: "))
-                
-                if alternativa_reporte == 1:
-                    ingreso = total_arriendos_casa + total_arriendos_depto + total_arriendos_bodega + total_arriendos_local
-                    fuente_ingresos = "los arriendos de todos los inmuebles"
-                    print("Ingresos totales en arriendos: ",ingreso)
-                elif alternativa_reporte == 2:
-                    ingreso = total_arriendos_casa
-                    fuente_ingresos = "los arriendos de casas"
-                    print("Ingresos totales en arriendos de casas: ",ingreso)
-                elif alternativa_reporte == 3:
-                    ingreso = total_arriendos_depto
-                    fuente_ingresos = "los arriendos de departamentos"
-                    print("Ingresos totales en arriendos de departamentos: ",ingreso)
-                elif alternativa_reporte == 4:
-                    ingreso = total_arriendos_bodega
-                    fuente_ingresos = "los arriendos de las bodegas"
-                    print("Ingresos totales en arriendos de bodegas: ",ingreso)
-                elif alternativa_reporte == 5:
-                    ingreso = total_arriendos_local
-                    fuente_ingresos = "los arriendos de los locales comerciales"
-                    print("Ingresos totales en arriendos de locales comerciales: ",ingreso)
-
-            elif opcion_reporte == 4:
-                ingreso_gerente = comisión_gerente * ingreso
-                ingreso_agente = comisión_agente * ingreso
-                ingreso_comisión = comisión_venta * ingreso
-            
-                print("Los ingresos de la oficina, según los ingresos de " + fuente_ingresos + " son: ")
-                print("Ingresos totales: ", ingreso)
-                print("Ingresos por comisión de gerente: ", ingreso_gerente)
-                print("Ingreso por comisión de agente: ", ingreso_agente)
-                print("Ingreso por comisión: ", ingreso_comisión)
-
-            elif opcion_reporte == 0:
+            if opcion_reporte == 0:
                 print("Volviendo al menú principal")
                 break
+
+            elif opcion_reporte == 1:
+
+                parametros_ingresos = para_ing([total_ventas_casas,total_arriendos_casa,total_ventas_depto,total_arriendos_depto,total_ventas_bodega,total_arriendos_bodega,total_ventas_local,total_arriendos_local],"todos los inmuebles")
+
+            elif opcion_reporte == 2:
+
+                alternativa_reporte = elegir_opciones("Seleccione el reporte a visualizar:",["Total de ventas globales","Total de ventas en casas","Total de ventas en departamentos","Total de ventas en bodegas","Total de ventas en locales comerciales"])
+
+                if alternativa_reporte == 0:
+
+                    parametros_ingresos = para_ing([total_ventas_casas,total_ventas_depto,total_ventas_bodega,total_ventas_local],"todos los inmuebles vendidos")
+
+                elif alternativa_reporte == 1:
+
+                    parametros_ingresos = para_ing([total_ventas_casas],"las ventas de casas")
+
+                elif alternativa_reporte == 2:
+
+                    parametros_ingresos = para_ing([total_ventas_depto],"las ventas de departamentos")
+
+                elif alternativa_reporte == 3:
+
+                    parametros_ingresos = para_ing([total_ventas_bodega],"las ventas de bodegas")
+
+                elif alternativa_reporte == 4:
+
+                    parametros_ingresos = para_ing([total_ventas_local],"las ventas de locales comerciales")
+            
+            elif opcion_reporte == 3:
+
+                alternativa_reporte = elegir_opciones("Seleccione el reporte a visualizar:",["Total de arriendos globales","Total de arriendos en casas","Total de arriendos en departamentos","Total de arriendos en bodegas","Total de arriendos en locales comerciales"])
+                
+                if alternativa_reporte == 1:
+
+                    parametros_ingresos = para_ing([total_arriendos_casa,total_arriendos_depto,total_arriendos_bodega,total_arriendos_local],"los arriendos de todos los inmuebles")
+
+                elif alternativa_reporte == 2:
+
+                    parametros_ingresos = para_ing([total_arriendos_casa],"los arriendos de casas")
+
+                elif alternativa_reporte == 3:
+
+                    parametros_ingresos = para_ing([total_arriendos_depto],"los arriendos de departamentos")
+
+                elif alternativa_reporte == 4:
+
+                    parametros_ingresos = para_ing([total_arriendos_bodega],"los arriendos de las bodegas")            
+
+                elif alternativa_reporte == 5:
+
+                    parametros_ingresos = para_ing([total_arriendos_local],"los arriendos de los locales comerciales")
+
+            elif opcion_reporte == 4:
+                if parametros_ingresos[2]:
+                    ingreso_gerente = comisión_gerente * parametros_ingresos[0]
+                    ingreso_agente = comisión_agente * parametros_ingresos[0]
+                    ingreso_comisión = comisión_venta * parametros_ingresos[0]
+                
+                    print("Los ingresos de la oficina, según los ingresos de ",parametros_ingresos[1],"son: ")
+                    print("Ingresos totales: ", parametros_ingresos[0])
+                    print("Ingresos por comisión de gerente: ", ingreso_gerente)
+                    print("Ingreso por comisión de agente: ", ingreso_agente)
+                    print("Ingreso por comisión: ", ingreso_comisión)
+                    
+                else:
+                    print("No se a especificado un ingreso ni su fuente.")
             
             else:
                 print("La opción que ha ingresado no es válida")
-
 
     #apagar
     elif opcion_principal ==0:

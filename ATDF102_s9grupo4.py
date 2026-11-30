@@ -2,7 +2,6 @@
 #Avance 4
 #-----------------------------
 
-
 # Variables iniciales
 
 #variable_oficina = [Id_oficina,Dirección,Gerente,Agente de venta]
@@ -20,7 +19,7 @@ variable_inmueble_tipo1 = ["Id_inmueble:","Dirección:","Tipo:","Subtipo:","Esta
 variable_inmueble_tipo2 = ["Id_inmueble:","Dirección:","Tipo:","Superficie(m^2):","Tasa de tasación(UF):","Número de puertas de acceso:","¿Tiene ventanas?:","Estructura:"]
 
 inmuebles_tipo1 = [[1,["Avenida Vitacura",4380,"Vitacura"],"Vivienda","Departamento","Usada",120,540,4,2,1,[]]]
-inmuebles_tipo2 = [[2,["Calle Alonso de Córdova",5870,"Las Condes"],"Bodega",95,1770,2,"Si","acondicionado"]]
+inmuebles_tipo2 = [[1,["Calle Alonso de Córdova",5870,"Las Condes"],"Bodega",95,1770,2,"Si","acondicionado"]]
 total_inmueble = len(inmuebles_tipo1 + inmuebles_tipo2)
 inmueble_max = 10 #Total entre ambos tipos de imuebles
 
@@ -144,6 +143,11 @@ def acceso_ingresar(total_grupox,max_grupo,grupo):
     else:
         print("No se puede agregar más porque se alcanzó la máxima capacidad de",max_grupo,grupo +".")   
         return False
+
+#Ingresar un id de otro grupo para una nueva fila de clientes
+
+def ingresar_id(grupo):
+    return len(grupo) + 1
 
 #-----------------------------
 #Menú principal
@@ -271,7 +275,7 @@ while True:
                             filtros.append([1, nombre])
 
                         if preguntar_si_no("¿Desea filtrar por 'Fecha del contrato'?"):
-                            fecha = pedir_fecha("del contrato")
+                            fecha = pedir_fecha("de la firma del contrato")
                             filtros.append([4, fecha])
 
                         if filtros != []:
@@ -309,7 +313,7 @@ while True:
                             filtros.append([6, operacion])
 
                         if preguntar_si_no("¿Desea filtrar por 'Fecha de visita'?"):
-                            fecha = pedir_fecha("de visita")
+                            fecha = pedir_fecha("en que se realiza la visita del cliente")
                             filtros.append([7, fecha])
 
                         if filtros != []:
@@ -414,16 +418,16 @@ while True:
 
                     nueva_oficina = [[total_oficinas+1,oficina,gerente_oficina,agente_venta]]
 
+                    consultar(variable_oficina,nueva_oficina)
+
+                    oficinas = oficinas + nueva_oficina
+
                     print("===============================================")
                     print("Oficina registrada con éxito: ")
                     print("===============================================")
                     print()
 
-                    consultar(variable_oficina,nueva_oficina)
-
-                    oficinas = oficinas + nueva_oficina
-
-                    print(len(oficinas))
+                    print("Número actualizado de oficinas:",len(oficinas))
 
             #Nuevo inmueble
             elif llave_secundaria_registrar == 2:
@@ -472,8 +476,16 @@ while True:
                             caract_fica.append(nueva_características)
                             if nueva_características == "":
                                 break
+
+                        print("===============================================")
+                        print("Inmueble registrado con éxito: ")
+                        print("===============================================")
+                        print()
+
                         nueva_inmueble = [[len(inmuebles_tipo1)+1,direccion,tipo,subtipo_determinado,estado_determinado,superficie_m2,valor_tasación,n_habitaciones,n_baños,n_cocinas,caract_fica]]
-                        
+
+                        consultar(variable_inmueble_tipo1,nueva_inmueble)
+
                         inmuebles_tipo1 = inmuebles_tipo1 + nueva_inmueble
 
 
@@ -505,144 +517,130 @@ while True:
 
                         nueva_inmueble = [[len(inmuebles_tipo2)+1,direccion,subgrupo_determinado,superficie_m2,valor_tasación,numero_puertas,ven_confimada,estructura_determinado]]
 
+                        consultar(variable_inmueble_tipo2,nueva_inmueble)
+
                         inmuebles_tipo2 = inmuebles_tipo2 + nueva_inmueble
 
-                    print(len(inmuebles_tipo1 + inmuebles_tipo2))
+                        print("===============================================")
+                        print("Inmueble registrado con éxito: ")
+                        print("===============================================")
+                        print()
+
+                    print("Número actualizado de inmuebles:",len(inmuebles_tipo1 + inmuebles_tipo2))
             #Nuevo contrato
             elif llave_secundaria_registrar == 3:
 
                 if acceso_ingresar(total_contratos,contrato_max,"contratos"):
 
+
                     #Información del propietario que ofrecerá el inmueble
-                    print("===============================================")
                     print("Registro de información del propietario y de su contrato en el que ingresó su inmueble")
-                    print("===============================================")
-                    print()
-                    nombre_propietario = input("Introduzca el nombre completo: ")
+                    print("")
+
+                    nombre_propietario = input("Introduzca el nombre completo del propietario: ")
                     rut_propietario = input("Introduzca el RUT: ")
 
                     cantidad_telefono = 1
-                    telefono = "|" + input("Introduzca el número de contacto: ") + "|"
+                    telefono = [int(input("Introduzca el número de contacto del propietario: "))]
                     while cantidad_telefono <= 3:
-                        respuesta_telefono = int(input("Opcionalmente introduzca otro número (máximo 3), use una de las siguientes opciones: "))
-                        print ("1. Introducir otro número")
-                        print ("0. No introducir más")
+                        print("Cantidad actual de números de teléfono:",cantidad_telefono)
 
-                        if respuesta_telefono == 1:
-                            teléfono_adicional = input("Introduzca el número de contacto adicional: ")
-                            telefono = telefono + teléfono_adicional + "|"
-                            
+                        if preguntar_si_no("¿Quiere introducir otro número de teléfono (máximo 3)?:"):
+                            respuesta_telefono = int(input("Introduce otro número de teléfono:"))
+                            telefono.append(respuesta_telefono)
                             cantidad_telefono = cantidad_telefono + 1
-                        elif respuesta_telefono == 0:
-
-                            cantidad_telefono = cantidad_telefono + 3
-
                         else:
-                            print("Opción inválida, solo se acepta 1 o 0.")
+                            break
 
-                    fecha_contrato = input("Introduzca la fecha en que se firmó el contrato, siguiendo el formato 'día-mes-año' (ejemplo: 12 05 2024): ")
+                    fecha_contrato = pedir_fecha("en que fue firmado el contrato")
 
-                    plazo_contrato = input("Introduzca el plazo del contrato, indicando las unidades de tiempo (meses) o, si el plazo no está fijado, escriba 'indefinido': ")
+                    if preguntar_si_no("Indique si el plazo en que el contrato debe cumplirse esta definido o no"):
+                        plazo_contrato = input("Indique el plazo en 'meses':")
 
-                    contrato3 = "Nombre del propietario: " + nombre_propietario + "\n" + "Rut: " + str(rut_propietario) + "\n" + "Número de teléfono: " + telefono + "\n" + "Fecha del contrato: " + fecha_contrato + "\n" + "Plazo del contrato: " + plazo_contrato
+                    else:
+                        plazo_contrato = "Indefinido"
 
-                    print("Se ha registrado con éxito el contrato " + str(numero_c))
-                    total_contratos = total_contratos +1
-                else:
-                    print("Se alcanzó la máxima capacidad de contratos de propietario (3). No se puede agregar más.")
+                    plazo_contrato = int(input("Introduzca el plazo del contrato, indicando las unidades de tiempo (meses) o, si el plazo no está fijado, escriba 'indefinido': "))
+
+                    nuevo_contrato = [len(inmuebles_tipo2)+1,nombre_propietario,rut_propietario,telefono,fecha_contrato,plazo_contrato]
+                    
+                    contratos = contratos + nuevo_contrato
+
+                    print("===============================================")
+                    print("Contrato registrado con éxito: ")
+                    print("===============================================")
+                    print()
+
+                    print("Número actualizado de contratos:",len(contratos))
+
 
             #Nueva visita del cliente
             elif llave_secundaria_registrar == 4:
                 if acceso_ingresar(total_visitas,cliente_max,"visitas"):
 
-                    print("===============================================")
                     print("Registro de información de visita")
-                    print("===============================================")
-                    print()
+                    print("")
 
                     nombre_cliente = input("Ingrese nombre completo del cliente: ")
 
-                    while True:
-                        oficina_visitar = int(input("Ingrese el número de la oficina a visitar: "))
-                        if oficina_visitar > total_oficinas:
-                            print("No hay una oficina registrada con ese número, ingrese otro")
-                        else:
-                            break
+                    oficina_visitar = ingresar_id(oficinas)
 
-                    while True:
-                        inmueble_interes = int(input("Ingrese el número del inmueble para comprar o arrendar: "))
-                        if inmueble_interes > total_inmueble:
-                            print("No hay un inmueble registrado con ese número, ingrese otro")
-                        else:
-                            break
+                    inmueble_elegir = elegir_opciones("Especifique el tipo de inmueble que el cliente le interesa:",["Vivienda","Bodega/Local comercial"])
 
-                    fecha = input("Ingrese fecha de visita, siguiendo el formato 'día-mes-año' (ejemplo: 12 05 2024): ")
-
-                    while True:
-                        print("Escoja la opción para indicar el tipo de operación: ")
-                        print("1. Venta")
-                        print("2. Arriendo")
-                        opcion_operación = int(input())
-
-                        if opcion_operación != 1 and opcion_operación != 2:
-                            print("Opción inválida, solo se acepta 1 o 2.")
-                        else:
-                            break
-
-                    tipo_operación = ""
+                    if inmueble_elegir == "Vivienda":
                     
-                    if opcion_operación == 1:
-                        tipo_operación = "Venta"
-                    elif opcion_operación == 2:
-                        tipo_operación = "Arriendo"
+                        t_i = inmuebles_tipo1
 
-                    comentario = "|"
+                    else:
+                    
+                        t_i = inmuebles_tipo2
 
-                    while True:
-                        print("Escoja una opción para la sección de comentarios del cliente: ")
-                        print("1. Agregar comentario.")
-                        print("0. Dejar de poner comentarios.")
-                        hacer_comentarios = int(input())
+                    inmueble_interes = ingresar_id(t_i)
 
-                        if hacer_comentarios == 1:
-                            comentario_nuevo = input("Ingrese el comentario del cliente: ")
-                            comentario = comentario + comentario_nuevo + "|"
+                    tipo_contrato = elegir_opciones("Especifique el tipo de contrato comercial a realizar:",["Exclusividad","Sin exclusividad"])
 
-                        elif hacer_comentarios == 0:
-                            break
+                    if tipo_contrato == "Exclusividad":
+                        if inmueble_elegir == "Vivienda":
+                        
+                            for i in inmuebles_tipo1:
+                                if i[0] == inmueble_interes:
+                                    monto = i[6] * 0.5 / 100
 
                         else:
-                            print("Opción inválida, solo se acepta 1 o 0.")
+                            for i in inmuebles_tipo2:
+                                if i[0] == inmueble_interes:
+                                    monto = i[4] * 0.5 / 100
+                        
+                            t_i = inmuebles_tipo2
 
+                    else:
+                        monto = "Denegado"
 
-                    #Información del cliente y su visita que comprará o arrendará el inmueble
-                    print("Antes de terminar, escoja la opción del tipo de contrato comercial a realizar:")
-                    print("0. Exclusividad (Escoger esta opción hará que el cliente deba cancelar un monto del 0.5 % del valor de tasación del inmueble)")
-                    print("1. Sin exclusividad")
+                    tipo_operación = elegir_opciones("Especifique el tipo de operación: ",["Venta","Arriendo"])
 
-                    opcion_tcontrato = int(input())
+                    fecha = pedir_fecha("de la visita del cliente")
 
-                    if opcion_tcontrato == 0:
-                        while True:
-                            tasación = float(input("Valor de tasación del inmueble escogido por el cliente: "))
-                            if tasación <= 0:
-                                print("El valor debe ser mayor que cero.")                    
-                            else:
-                                tipo_contrato = "Exclusividad"                
-                                monto = tasación * 0.5 / 100
-                                break
+                    comentario = []
 
-                        cliente3= "Nombre del cliente: " + nombre_cliente + "\n" + "Número de oficina: " + str(oficina_visitar) + "\n" + "Número de inmueble: "+ str(inmueble_interes) + "\n" + "Tipo de contrato: " + tipo_contrato + "\n" + "Monto 0.5%: " + str(monto) + " UF" + "\n" + "Tipo de operación: " + tipo_operación + "\n" + "Fecha de visita: " + fecha + "\n" + "Comentario: " + comentario
+                    while True:
+                        if preguntar_si_no("¿Quiere agregar algún comentario del cliente?:"):
 
-                    elif opcion_tcontrato == 1:
-                        tipo_contrato = "Sin exclusividad"                
-                        cliente3= "Nombre del cliente: " + nombre_cliente + "\n" + "Número de oficina: " + str(oficina_visitar) + "\n" + "Número de inmueble: "+ str(inmueble_interes) + "\n" + "Tipo de contrato: " + tipo_contrato + "\n" +"Tipo de operación: " + tipo_operación + "\n" + "Fecha de visita: " + fecha + "\n" + "Comentario: " + comentario
-                    
-                    print("Se ha registrado con éxito la visita del cliente " + str(numero_v))
-                    total_visitas = total_visitas +1
-                else:
-                    print("Se alcanzó la máxima capacidad de visitas (3). No se puede agregar más.")
+                            comentario_nuevo = input("Ingrese el comentario:")
+                            comentario.append(comentario_nuevo)
 
+                        else:
+                            break
+
+                    nuevo_cliente= [[len(clientes)+1,nombre_cliente,oficina_visitar,inmueble_interes,tipo_contrato,monto,tipo_operación,fecha,comentario]]
+
+                    clientes = clientes + nuevo_cliente
+
+                    print("===============================================")
+                    print("Cliente registrado con éxito: ")
+                    print("===============================================")
+                    print()
+
+                    print("Número actualizado de clientes:",len(clientes))
 
             elif llave_secundaria_registrar == 0:
                 print("Volviendo al menú principal")

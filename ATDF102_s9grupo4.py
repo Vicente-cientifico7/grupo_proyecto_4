@@ -55,14 +55,14 @@ comisión_venta = 0.03
 #Funciones
 #-----------------------------
 
-#Vizualizar la consulta de uno o más filas:
+#Vizualizar la consulta de uno o más filas
 def consultar(grupo,datos):
     for fila in datos:
         for p in range(len(grupo)):
             print(grupo[p],fila[p])
         print()
 
-# Pregunta de Sí (1) o No (0) con validación:
+# Pregunta de Sí (1) o No (0) con validación
 def preguntar_si_no(mensaje):
     while True:
         print(mensaje)
@@ -76,7 +76,7 @@ def preguntar_si_no(mensaje):
         else:
             print("Opción inválida, solo se acepta 1 o 0, inténtelo denuevo.")
 
-# Elegir entre opciones de una lista con validación:
+# Elegir entre opciones de una lista con validación
 def elegir_opciones(mensaje, lista):
     maximo_valor = len(lista)-1
     print(mensaje)
@@ -93,14 +93,14 @@ def elegir_opciones(mensaje, lista):
             print()
 
 
-# Pedir una fecha y devolverla como lista:
+# Pedir una fecha y devolverla como lista
 def pedir_fecha(contexto):
     dia = int(input("Ingrese el día " + contexto + ": "))
     mes = int(input("Ingrese el mes " + contexto + ": "))
     anio = int(input("Ingrese el año " + contexto + ": "))
     return [dia, mes, anio]
 
-# Filtrar filas entorno a 1 variable:
+# Filtrar filas entorno a 1 variable
 def filtrar_filas(grupo,posicion_variable_interes):
     resultados = []
     for fila in grupo:
@@ -111,7 +111,7 @@ def filtrar_filas(grupo,posicion_variable_interes):
         print("No se encuentran filas con esta especificación.")
     return resultados
 
-# Filtrar filas entorno a más de 1 variable:
+# Filtrar filas entorno a más de 1 variable
 def filtrar_filas_mv(grupo, posicion_variable_interes):
     resultados = []
     for fila in grupo:
@@ -134,6 +134,13 @@ def acceso_ingresar(total_grupox,max_grupo,grupo):
     else:
         print("No se puede agregar más porque se alcanzó la máxima capacidad de",max_grupo,grupo +".")   
         return False
+
+#Ingresar una dirección con avenida/calle, número y comuna en una lista
+def ingresar_direccion(contexto):
+    avenida_calle = input( "Ingrese la avenida o calle del "+ contexto + ": ")
+    numero = int(input("Ingrese el número del " + contexto + ": "))
+    comuna = int(input("Ingrese la comuna del " + contexto + ": "))
+    return [avenida_calle, numero, comuna]
 
 #Ingresar un id de otro grupo para una nueva fila de clientes
 def ingresar_id(grupo):
@@ -171,84 +178,59 @@ while True:
     print("====================================================")
     print("Bienvenidos al menú de la mejor inmobiliaria de Chile")
     print("=====================================================")
-    print("A continuación se mostrarán las alternativas de navegación: ")
-    print("1. Solicitar datos")
-    print("2. Registrar nuevos datos")
-    print("3. Solicitar reporte de venta o arriendo")
-    print("0. Salir del sistema")
-    print("=====================================================")
-    opcion_principal = int(input("Seleccione la alternativa que desea: "))
-    print("************************************************")
 
+    opcion_principal = elegir_opciones("A continuación se mostrarán las alternativas de navegación:",["Solicitar datos","Registrar nuevos datos","Solicitar reporte de venta o arriendo","Salir del sistema"])
 
     #consulta de datos
-    if opcion_principal == 1:
+    if opcion_principal == "Solicitar datos":
 
         while True:
             print("......................................................")
             print("Menú de consulta de datos:")
             print("......................................................")
-            print("Escoja la opción del tipo de consulta sobre el grupo escogído:")
-            print("1. Ver todos los datos del grupo")
-            print("2. Ver un conjunto de filas específico de un grupo")
-            print("3. Ver 1 fila específica")
-            print("0. Volver al menú principal")
 
-            tipo_consulta = int(input("Seleccione una opción: "))
+            tipo_consulta = ("Escoja la opción del tipo de consulta sobre el grupo escogído:",["Ver todos los datos del grupo","Ver un conjunto de filas específico de un grupo","Ver 1 fila específica","Volver al menú principal"])
 
-            if tipo_consulta == 0:
+            if tipo_consulta == "Volver al menú principal":
                 print("Volviendo al menu principal.")
                 break
-            elif tipo_consulta != 1 and tipo_consulta != 2 and tipo_consulta != 3:
+            elif tipo_consulta != "Ver todos los datos del grupo" and tipo_consulta != "Ver un conjunto de filas específico de un grupo" and tipo_consulta != "Ver 1 fila específica":
                 print("La opción es inválida, inténtelo de nuevo")
                 continue
 
-            while True:
-                print("Escoja la opción para elegir uno de los grupos a consultar:")
-                print("1. Consultar oficinas registradas")
-                print("2. Consultar inmuebles registrados")
-                print("3. Consultar contratos de propietarios registrados")
-                print("4. Consultar las visitas de clientes registrados")
-                print("0. Volver a la selección de consultas")
+            num_consulta = elegir_opciones("Escoja la opción para elegir uno de los grupos a consultar:",["Consultar oficinas registradas","Consultar inmuebles registrados","Consultar contratos de propietarios registrados","Consultar las visitas de clientes registrados","Volver a la selección de consultas"])
 
-                num_consulta = int(input("Seleccione una opción: "))
-
-                if num_consulta == 0 or num_consulta == 1 or num_consulta == 2 or num_consulta == 3 or num_consulta == 4:
-                    break
-                else:
-                    print("La opción es inválida, inténtelo de nuevo")
-
-            if num_consulta == 0:
+            if num_consulta == "Volver a la selección de consultas":
                 continue
 
             #Ver todas las filas de un grupo específico de datos
-            if tipo_consulta == 1:
-                if num_consulta == 1:
+            if tipo_consulta == "Ver todos los datos del grupo":
+                if num_consulta == "Consultar oficinas registradas":
                     print("Oficinas registradas:")
                     consultar(variable_oficina,oficinas)
-                elif num_consulta == 2:
+                elif num_consulta == "Consultar inmuebles registrados":
                     print("Inmuebles registrados:")
                     consultar(variable_inmueble_tipo1,inmuebles_tipo1)
                     consultar(variable_inmueble_tipo2,inmuebles_tipo2)
-                elif num_consulta == 3:
+                elif num_consulta == "Consultar contratos de propietarios registrados":
                     print("Contratos registrados:")
                     consultar(variable_contrato,contratos)
-                elif num_consulta == 4:
+                elif num_consulta == "Consultar las visitas de clientes registrados":
                     print("Clientes registrados:")
                     consultar(variable_cliente,clientes)
 
             #Ver un conjunto de filas específico de un cierto grupo
-            elif tipo_consulta == 2:
+            elif tipo_consulta == "Ver un conjunto de filas específico de un grupo":
 
                 # Oficinas
-                if num_consulta == 1:
+                if num_consulta == "Consultar oficinas registradas":
                     direccion = input("Especifique la variable 'Dirección': ")
                     con_var = [1,direccion]
                     d_e = filtrar_filas(oficinas,con_var)
                     consultar(variable_oficina,d_e)
 
                 # Inmuebles
-                elif num_consulta == 2:
+                elif num_consulta == "Consultar inmuebles registrados":
 
                     tipo = elegir_opciones("Especifique la variable 'tipo':",["Vivienda","Bodega/Local comercial"])
                     if tipo == "Vivienda":
@@ -270,7 +252,7 @@ while True:
                             consultar(variable_inmueble_tipo2, inmuebles_tipo2)
 
                 # Contratos
-                elif num_consulta == 3:
+                elif num_consulta == "Consultar contratos de propietarios registrados":
                     while True:
                         filtros = []
                         print("Seleccione al menos 1 variable para filtrar los contratos:")
@@ -292,7 +274,7 @@ while True:
                     consultar(variable_contrato,d_e)
 
                 # Clientes
-                elif num_consulta == 4:
+                elif num_consulta == "Consultar las visitas de clientes registrados":
                     while True:
                         filtros = []
                         print("Seleccione al menos 1 variable para filtrar las visitas de clientes:")
@@ -330,9 +312,9 @@ while True:
                     consultar(variable_cliente,d_e)
 
             #Ver 1 fila específica de un cierto grupo
-            elif tipo_consulta == 3:
+            elif tipo_consulta == "Ver 1 fila específica":
                 #Oficina
-                if num_consulta == 1:
+                if num_consulta == "Consultar oficinas registradas":
                     vx = elegir_opciones("Especifique que variable utilizar:",["Id_oficina","Gerente","Agente de venta"])
                     if vx == "Id_oficina":
                         i_Id_oficina = int(input("Ingrese un id de la oficina:"))
@@ -347,35 +329,42 @@ while True:
                     consultar(variable_oficina,d_e)
 
                 #Inmueble
-                elif num_consulta == 2:
+                elif num_consulta == "Consultar inmuebles registrados":
                     tipo = elegir_opciones("Especifique la variable 'tipo':",["Vivienda","Bodega/Local comercial"])
                     vx = elegir_opciones("Especifique que variable utilizar:",["Id_inmueble","Dirección"])
 
                     if vx == "Id_inmueble":
+
                         i_Id_inmueble = int(input("Ingrese un id de inmueble:"))
                         con_var = [0,i_Id_inmueble]
+
                     else:
-                        calle_b = input("Ingrese la calle o avenida del inmueble:")
-                        num_b = int(input("Ingrese el número del inmueble:"))
-                        comuna_b = input("Ingrese la comuna del inmueble:")
-                        i_direccion = [calle_b, num_b, comuna_b]
+
+                        i_direccion = ingresar_direccion("del inmueble")
                         con_var = [1,i_direccion]
 
                     if tipo == "Vivienda":
+
                         d_e = filtrar_filas(inmuebles_tipo1,con_var)
                         consultar(variable_inmueble_tipo1,d_e)
+
                     else:
+
                         d_e = filtrar_filas(inmuebles_tipo2,con_var)
                         consultar(variable_inmueble_tipo2,d_e)
 
                 #Contrato
-                elif num_consulta == 3:
+                elif num_consulta == "Consultar contratos de propietarios registrados":
+
                     vx = elegir_opciones("Especifique que variable utilizar:",["Id_contrato","RUT"])
 
                     if vx == "Id_contrato":
+
                         i_Id_contrato = int(input("Ingrese un id del contrato:"))
-                        con_var = [0,i_Id_contrato]                        
+                        con_var = [0,i_Id_contrato]  
+
                     else:
+
                         i_rut = input("Ingrese un RUT:")
                         con_var = [2,i_rut]
 
@@ -383,34 +372,24 @@ while True:
                     consultar(variable_contrato,d_e)  
 
                 #Visita
-                elif num_consulta == 4:
+                elif num_consulta == "Consultar las visitas de clientes registrados":
                     i_Id_cliente = int(input("Ingrese un id del cliente:"))
                     con_var = [0,i_Id_cliente]                        
 
                     d_e = filtrar_filas(clientes,con_var)
                     consultar(variable_cliente,d_e)  
 
-            else:
-                print("Opción de consulta no válida.")
-
-
     #registrar nuevos datos
-    elif opcion_principal == 2:
+    elif opcion_principal == "Registrar nuevos datos":
         while True:
             print("......................................................")
             print("Menú para registrar datos nuevos:")
             print("......................................................")
-            print("Escoja una de las siguientes opciones:")
-            print("1. Nueva oficina")
-            print("2. Nuevo inmueble")
-            print("3. Nuevo contrato")
-            print("4. Nueva visita")
-            print("0. Volver al menú principal")
 
-            llave_secundaria_registrar = int(input("Seleccione la opción que desea (para volver al menú ingrese '0'): "))
+            llave_secundaria_registrar = elegir_opciones("Escoja una de las siguientes opciones:",["Nueva oficina","Nuevo inmueble","Nuevo contrato","Nueva visita","Volver al menú principal"])
             
             #Nueva oficina
-            if llave_secundaria_registrar == 1:
+            if llave_secundaria_registrar == "Nueva oficina":
 
                 if acceso_ingresar(len(oficinas),oficina_max,"oficinas"):
 
@@ -435,17 +414,13 @@ while True:
                     print("Número actualizado de oficinas:",len(oficinas))
 
             #Nuevo inmueble
-            elif llave_secundaria_registrar == 2:
+            elif llave_secundaria_registrar == "Nuevo inmueble":
                 if acceso_ingresar(len(inmuebles_tipo1 + inmuebles_tipo2), inmueble_max, "inmuebles"):
 
                     print("Registro de la información general del inmueble")
                     print("")
-                    
-                    calle = input("Introduzca la calle del inmueble: ")
-                    numero = int(input("Introduzca el número del inmueble: "))
-                    comuna = input("Introduzca la comuna del inmueble: ")
 
-                    direccion = [calle,numero,comuna]
+                    direccion = ingresar_direccion("del inmueble")
                     superficie_m2 = int(input("Introduzca la superficie del inmueble (m^2): "))
                     valor_tasación = float(input("Introduzca el valor de tasación del inmueble (UF): "))
 
@@ -511,7 +486,7 @@ while True:
 
                     print("Número actualizado de inmuebles:",len(inmuebles_tipo1 + inmuebles_tipo2))
             #Nuevo contrato
-            elif llave_secundaria_registrar == 3:
+            elif llave_secundaria_registrar == "Nuevo contrato":
 
                 if acceso_ingresar(len(contratos), contrato_max, "contratos"):
 
@@ -558,7 +533,7 @@ while True:
 
 
             #Nueva visita del cliente
-            elif llave_secundaria_registrar == 4:
+            elif llave_secundaria_registrar == "Nueva visita":
                 if acceso_ingresar(len(clientes), cliente_max, "visitas"):
 
                     print("Registro de información de visita")
@@ -623,12 +598,12 @@ while True:
 
                     print("Número actualizado de clientes:",len(clientes))
 
-            elif llave_secundaria_registrar == 0:
+            elif llave_secundaria_registrar == "Volver al menú principal":
                 print("Volviendo al menú principal")
                 break
 
     #Solicitar reporte de ventas o arriendos
-    elif opcion_principal == 3:
+    elif opcion_principal == "Solicitar reporte de venta o arriendo":
 
         parametros_ingresos = [0, "", False]
 
@@ -713,8 +688,8 @@ while True:
             else:
                 print("La opción que ha ingresado no es válida")
 
-    #apagar
-    elif opcion_principal ==0:
+    #Salir del sistema
+    elif opcion_principal == "Salir del sistema":
         print("Adiós")
         break
 

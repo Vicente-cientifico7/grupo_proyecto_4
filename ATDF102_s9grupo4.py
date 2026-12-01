@@ -60,7 +60,7 @@ def consultar(grupo,datos):
     for fila in datos:
         for p in range(len(grupo)):
             print(grupo[p],fila[p])
-        print()
+    print("")
 
 # Pregunta de Sí (1) o No (0) con validación
 def preguntar_si_no(mensaje):
@@ -75,6 +75,7 @@ def preguntar_si_no(mensaje):
             return False
         else:
             print("Opción inválida, solo se acepta 1 o 0, inténtelo denuevo.")
+            print("")
 
 # Elegir entre opciones de una lista con validación
 def elegir_opciones(mensaje, lista):
@@ -90,7 +91,7 @@ def elegir_opciones(mensaje, lista):
             return lista[op]
         else:
             print("Opción inválida, solo los números disponibles, inténtelo denuevo")
-            print()
+            print("")
 
 
 # Pedir una fecha y devolverla como lista
@@ -170,6 +171,21 @@ def v_bl(tipo_inmueble):
 def para_ing(parametros,mensaje):
     print("Ingresos totales de",mensaje + ":",sum(parametros))
     return [sum(parametros),mensaje,True]
+
+#Realizar reporte financiero a partir de una fuente de ventas o arriendos
+def reporte_v_o(grupo_venta_o_arriendo):
+    print("Seleccione el reporte a visualizar:")
+    maxima_posicion = len(grupo_venta_o_arriendo)-1
+    n = 0
+    while True:
+        while n <= (maxima_posicion):
+            print(n," ", grupo_venta_o_arriendo[n][0])
+            n = n + 1
+        op = int(input("Escoja una de las opciones: "))
+        if 0 <= op <= (maxima_posicion):
+            return para_ing([grupo_venta_o_arriendo[op][1]],grupo_venta_o_arriendo[op][0])
+        else:
+            print("Opción inválida, solo los números disponibles, inténtelo denuevo")
 
 #-----------------------------
 #Menú principal
@@ -409,7 +425,7 @@ while True:
                     print("===============================================")
                     print("Oficina registrada con éxito: ")
                     print("===============================================")
-                    print()
+                    print("")
 
                     print("Número actualizado de oficinas:",len(oficinas))
 
@@ -455,7 +471,7 @@ while True:
                         print("===============================================")
                         print("Inmueble registrado con éxito: ")
                         print("===============================================")
-                        print()
+                        print("")
 
                         nueva_inmueble = [[id_inmueble,direccion,tipo,subtipo_determinado,estado_determinado,superficie_m2,valor_tasación,n_habitaciones,n_baños,n_cocinas,caract_fica]]
 
@@ -482,7 +498,7 @@ while True:
                         print("===============================================")
                         print("Inmueble registrado con éxito: ")
                         print("===============================================")
-                        print()
+                        print("")
 
                     print("Número actualizado de inmuebles:",len(inmuebles_tipo1 + inmuebles_tipo2))
             #Nuevo contrato
@@ -493,7 +509,7 @@ while True:
 
                     #Información del propietario que ofrecerá el inmueble
                     print("Registro de información del propietario y de su contrato en el que ingresó su inmueble")
-                    print()
+                    print("")
 
                     nombre_propietario = input("Introduzca el nombre completo del propietario: ")
                     rut_propietario = input("Introduzca el RUT: ")
@@ -527,10 +543,9 @@ while True:
                     print("===============================================")
                     print("Contrato registrado con éxito: ")
                     print("===============================================")
-                    print()
+                    print("")
 
                     print("Número actualizado de contratos:",len(contratos))
-
 
             #Nueva visita del cliente
             elif llave_secundaria_registrar == "Nueva visita":
@@ -594,7 +609,7 @@ while True:
                     print("===============================================")
                     print("Cliente registrado con éxito: ")
                     print("===============================================")
-                    print()
+                    print("")
 
                     print("Número actualizado de clientes:",len(clientes))
 
@@ -624,59 +639,25 @@ while True:
 
             elif opcion_reporte == "Total de ingresos por ventas":
 
-                alternativa_reporte = elegir_opciones("Seleccione el reporte a visualizar:",["Total de ventas globales","Total de ventas en casas","Total de ventas en departamentos","Total de ventas en bodegas","Total de ventas en locales comerciales"])
+                ventas = [["Total de ventas globales",(total_ventas_casas+total_ventas_depto+total_ventas_bodega+total_ventas_local)],["Total de ventas en casas",total_ventas_casas],["Total de ventas en departamentos",total_ventas_depto],["Total de ventas en bodegas",total_ventas_bodega],["Total de ventas en locales comerciales",total_ventas_local]]
 
-                if alternativa_reporte == "Total de ventas globales":
-
-                    parametros_ingresos = para_ing([total_ventas_casas,total_ventas_depto,total_ventas_bodega,total_ventas_local],"todos los inmuebles vendidos")
-
-                elif alternativa_reporte == "Total de ventas en casas":
-
-                    parametros_ingresos = para_ing([total_ventas_casas],"las ventas de casas")
-
-                elif alternativa_reporte == "Total de ventas en departamentos":
-
-                    parametros_ingresos = para_ing([total_ventas_depto],"las ventas de departamentos")
-
-                elif alternativa_reporte == "Total de ventas en bodegas":
-
-                    parametros_ingresos = para_ing([total_ventas_bodega],"las ventas de bodegas")
-
-                elif alternativa_reporte == "Total de ventas en locales comerciales":
-
-                    parametros_ingresos = para_ing([total_ventas_local],"las ventas de locales comerciales")
+                parametros_ingresos = reporte_v_o(ventas)
             
             elif opcion_reporte == "Total de ingresos por arriendo":
 
-                alternativa_reporte = elegir_opciones("Seleccione el reporte a visualizar:",["Total de arriendos globales","Total de arriendos en casas","Total de arriendos en departamentos","Total de arriendos en bodegas","Total de arriendos en locales comerciales"])
-                
-                if alternativa_reporte == "Total de arriendos globales":
+                arriendos = [["Total de arriendos globales",(total_ventas_casas+total_ventas_depto+total_ventas_bodega+total_ventas_local)],["Total de arriendos en casas",total_ventas_casas],["Total de arriendos en departamentos",total_ventas_depto],["Total de arriendos en bodegas",total_ventas_bodega],["Total de arriendos en locales comerciales",total_ventas_local]]
 
-                    parametros_ingresos = para_ing([total_arriendos_casa,total_arriendos_depto,total_arriendos_bodega,total_arriendos_local],"los arriendos de todos los inmuebles")
-
-                elif alternativa_reporte == "Total de arriendos en casas":
-
-                    parametros_ingresos = para_ing([total_arriendos_casa],"los arriendos de casas")
-
-                elif alternativa_reporte == "Total de arriendos en departamentos":
-
-                    parametros_ingresos = para_ing([total_arriendos_depto],"los arriendos de departamentos")
-
-                elif alternativa_reporte == "Total de arriendos en bodegas":
-
-                    parametros_ingresos = para_ing([total_arriendos_bodega],"los arriendos de las bodegas")            
-
-                elif alternativa_reporte == "Total de arriendos en locales comerciales":
-
-                    parametros_ingresos = para_ing([total_arriendos_local],"los arriendos de los locales comerciales")
+                parametros_ingresos = reporte_v_o(arriendos)
 
             elif opcion_reporte == "Ingresos de la oficina":
                 if parametros_ingresos[2]:
                     ingreso_gerente = comisión_gerente * parametros_ingresos[0]
                     ingreso_agente = comisión_agente * parametros_ingresos[0]
                     ingreso_comisión = comisión_venta * parametros_ingresos[0]
-                
-                    print("Los ingresos de la oficina, según los ingresos de ",parametros_ingresos[1],"son: ")
+
+                    print("Ingresos de la oficina, de una fuente específica:")
+                    print("")
+                    print("Fuente:",parametros_ingresos[1])
                     print("Ingresos totales: ", parametros_ingresos[0])
                     print("Ingresos por comisión de gerente: ", ingreso_gerente)
                     print("Ingreso por comisión de agente: ", ingreso_agente)
@@ -692,7 +673,6 @@ while True:
     elif opcion_principal == "Salir del sistema":
         print("Adiós")
         break
-
 
     else:
         print("La opción ingresada es inválida, inténtelo de nuevo")

@@ -7,18 +7,18 @@
 #variable_oficina = [Id_oficina,Dirección,Gerente,Agente de venta]
 variable_oficina = ["Id_oficina:","Dirección:","Gerente:","Agente de venta:"]
 
-oficinas = [[1,"Estación Central","Carlos Pachenco","Fernando Lopez"],
-            [2,"El bosque","Nicolas Andaluz","Roberto Paredes"]]
+oficinas = [[1,"Estación Central","Carlos Pachenco","Fernando López"],
+            [2,"El Bosque","Nicolás Andaluz","Roberto Paredes"]]
 oficina_max = 10
 
 #variable_inmueble_tipo1 = [Id_inmueble,Dirección:[avenida o calle,número,comuna],Tipo: Vivienda,Subtipo: Casa/Departamento,Estado: usada/nueva,Superficie(m^2),Tasa de tasación(UF),Número de habitaciones,Número de baños,Número de cocinas,Características específicas:[]]
-#variable_inmueble_tipo2 = [Id_inmueble,Dirección:[avenida o calle,número,comuna],Tipo: Bodega/Local comercial,Superficie(m^2),Tasa de tasación(UF),Número de puertas de acceso,¿Tiene ventanas?: Si/No,Estructura: acondicionado/planta libre]
+#variable_inmueble_tipo2 = [Id_inmueble,Dirección:[avenida o calle,número,comuna],Tipo: Bodega/Local comercial,Superficie(m^2),Tasa de tasación(UF),Número de puertas de acceso,¿Tiene ventanas?: Sí/No,Estructura: acondicionado/planta libre]
 variable_inmueble_tipo1 = ["Id_inmueble:","Dirección:","Tipo:","Subtipo:","Estado:","Superficie(m^2):","Tasa de tasación(UF):","Número de habitaciones:","Número de baños:","Número de cocinas:","Características específicas:"]
 variable_inmueble_tipo2 = ["Id_inmueble:","Dirección:","Tipo:","Superficie(m^2):","Tasa de tasación(UF):","Número de puertas de acceso:","¿Tiene ventanas?:","Estructura:"]
 
 inmuebles_tipo1 = [[101,["Avenida Vitacura",4380,"Vitacura"],"Vivienda","Departamento","Usada",120,540,4,2,1,[]]]
 inmuebles_tipo2 = [[201,["Calle Alonso de Córdova",5870,"Las Condes"],"Bodega",95,1770,2,"Si","acondicionado"]]
-inmueble_max = 10 #Total entre ambos tipos de imuebles
+inmueble_max = 10 #Total entre ambos tipos de inmuebles
 
 #variable_contrato = [Id_contrato,Nombre del propietario,RUT,Número de teléfono (máximo 3): [],Fecha del contrato:[día,mes,año],Plazo del contrato: en meses o indefinido]
 variable_contrato = ["Id_contrato:","Nombre del propietario:","RUT:","Número de teléfono:","Fecha del contrato:","Plazo del contrato:"]
@@ -27,16 +27,16 @@ contratos = [[1,"Sebastián Ignacio Valdés Rojas","14903221K",[56223456789,5622
             [2,"Rodrigo Esteban Castillo Navarro","108563415",[56227119034],[23,2,2025],"indefinido"]]
 contrato_max = 10
 
-#variable_cliente_exclusividad = [Id_cliente,Nombre del cliente,Id_oficina,Id_inmueble,Tipo de contrato: Exclusividad/Sin exclusividad,Monto 0.5% (UF): Solo si tiene exclusividad, sino, queda 'denegado',Tipo de operación: Arriendo/Venta,Fecha de visita a la oficina: [día,mes,año],Comentarios: []]
+#variable_cliente_exclusividad = [Id_cliente,Nombre del cliente,Id_oficina,Id_inmueble,Tipo de contrato: Exclusividad/Sín exclusividad,Monto 0.5% (UF): Solo si tiene exclusividad, sino, queda 'denegado',Tipo de operación: Arriendo/Venta,Fecha de visita a la oficina: [día,mes,año],Comentarios: []]
 variable_cliente = ["Id_cliente:","Nombre del cliente:","Id_oficina:","Id_inmueble:","Tipo de contrato:","Monto 0.5% (UF):","Tipo de operación:","Fecha de visita a la oficina:","Comentarios:"]
 
-clientes = [[1,"Benjamin Nicolas Castro Rojas",2,201,"Exclusividad",8.85,"Arriendo",[13,2,2025],[]],
+clientes = [[1,"Benjamín Nicolás Castro Rojas",2,201,"Exclusividad",8.85,"Arriendo",[13,2,2025],[]],
             [2,"Sarah Fernanda Flores Valdez",1,101,"Sin exclusividad","Denegado","Venta",[15,11,2025],["La casa debe ser amarilla"]]]
 cliente_max = 10
 
 # --- Acumuladores financieros precargados (en pesos) ---
 total_ventas_casas = 300000000
-total_arriendos_casa = 100000000
+total_arriendos_casas = 100000000
 
 total_ventas_depto = 200000000
 total_arriendos_depto = 60000000
@@ -47,20 +47,20 @@ total_arriendos_bodega = 0
 total_ventas_local = 0
 total_arriendos_local = 600000000
 
-comisión_gerente = 0.01
-comisión_agente = 0.03
-comisión_venta = 0.03
+comision_gerente = 0.01
+comision_agente = 0.03
+comision_venta = 0.03
 
 #-----------------------------
 #Funciones
 #-----------------------------
 
-#Vizualizar la consulta de uno o más filas
+# Visualizar la consulta de uno o más filas
 def consultar(grupo,datos):
     for fila in datos:
         for p in range(len(grupo)):
             print(grupo[p],fila[p])
-    print("")
+        print("")
 
 # Pregunta de Sí (1) o No (0) con validación
 def preguntar_si_no(mensaje):
@@ -74,8 +74,7 @@ def preguntar_si_no(mensaje):
         elif op == 0:
             return False
         else:
-            print("Opción inválida, solo se acepta 1 o 0, inténtelo denuevo.")
-            print("")
+            print("Opción inválida, solo se acepta 1 o 0, inténtelo de nuevo.")
 
 # Elegir entre opciones de una lista con validación
 def elegir_opciones(mensaje, lista):
@@ -90,22 +89,20 @@ def elegir_opciones(mensaje, lista):
         if 0 <= op <= (maximo_valor):
             return lista[op]
         else:
-            print("Opción inválida, solo los números disponibles, inténtelo denuevo")
-            print("")
-
+            print("Opción inválida, solo los números disponibles, inténtelo de nuevo")
 
 # Pedir una fecha y devolverla como lista
 def pedir_fecha(contexto):
     dia = int(input("Ingrese el día " + contexto + ": "))
     mes = int(input("Ingrese el mes " + contexto + ": "))
-    anio = int(input("Ingrese el año " + contexto + ": "))
-    return [dia, mes, anio]
+    año = int(input("Ingrese el año " + contexto + ": "))
+    return [dia, mes, año]
 
-# Filtrar filas entorno a 1 variable
+# Filtrar filas en torno a 1 variable
 def filtrar_filas(grupo,posicion_variable_interes):
     resultados = []
     for fila in grupo:
-        if fila [posicion_variable_interes[0]] == posicion_variable_interes[1]:
+        if fila[posicion_variable_interes[0]] == posicion_variable_interes[1]:
             resultados.append(fila)
 
     if resultados == []:
@@ -118,7 +115,7 @@ def filtrar_filas_mv(grupo, posicion_variable_interes):
     for fila in grupo:
         cumple_todas_variables = True
         for f in posicion_variable_interes:
-            if fila [f[0]] != f[1]:
+            if fila[f[0]] != f[1]:
                 cumple_todas_variables = False
 
         if cumple_todas_variables:
@@ -140,14 +137,14 @@ def acceso_ingresar(total_grupox,max_grupo,grupo):
 def ingresar_direccion(contexto):
     avenida_calle = input( "Ingrese la avenida o calle del "+ contexto + ": ")
     numero = int(input("Ingrese el número del " + contexto + ": "))
-    comuna = int(input("Ingrese la comuna del " + contexto + ": "))
+    comuna = input("Ingrese la comuna del " + contexto + ": ")
     return [avenida_calle, numero, comuna]
 
-#Ingresar un id de otro grupo para una nueva fila de clientes
+#Generar un ID consecutivo para un nuevo registro
 def ingresar_id(grupo):
     return len(grupo) + 1
 
-#Ingresar el id disponible de un cierto grupo para las filas de clientes
+#Ingresar el ID disponible de un cierto grupo para las filas de otro grupo
 def elegir_id(mensaje, grupo):
     while True:
         print(mensaje)
@@ -158,16 +155,16 @@ def elegir_id(mensaje, grupo):
         for i in grupo:
             if id_seleccionado == i[0]:
                 return id_seleccionado
-        print("Opción inválida, solo los números disponibles, inténtelo denuevo")
+        print("Opción inválida, solo los números disponibles, inténtelo de nuevo")
 
-#Crear un id diferencial entre vivienda (1.X) y bodega/local comercial (2.X)
+#Crear un ID diferencial entre vivienda (10X) y bodega/local comercial (20X)
 def v_bl(tipo_inmueble):
     id_todos = []
     for id_existente in tipo_inmueble:
         id_todos.append(id_existente[0])
     return id_todos[-1] + 1
 
-#Determinar ciertos parametros de reporte ingresos
+#Determinar ciertos parámetros de reporte ingresos
 def para_ing(parametros,mensaje):
     print("Ingresos totales de",mensaje + ":",sum(parametros))
     return [sum(parametros),mensaje,True]
@@ -176,8 +173,8 @@ def para_ing(parametros,mensaje):
 def reporte_v_o(grupo_venta_o_arriendo):
     print("Seleccione el reporte a visualizar:")
     maxima_posicion = len(grupo_venta_o_arriendo)-1
-    n = 0
     while True:
+        n = 0
         while n <= (maxima_posicion):
             print(n," ", grupo_venta_o_arriendo[n][0])
             n = n + 1
@@ -185,7 +182,7 @@ def reporte_v_o(grupo_venta_o_arriendo):
         if 0 <= op <= (maxima_posicion):
             return para_ing([grupo_venta_o_arriendo[op][1]],grupo_venta_o_arriendo[op][0])
         else:
-            print("Opción inválida, solo los números disponibles, inténtelo denuevo")
+            print("Opción inválida, solo los números disponibles, inténtelo de nuevo")
 
 #-----------------------------
 #Menú principal
@@ -205,14 +202,11 @@ while True:
             print("Menú de consulta de datos:")
             print("......................................................")
 
-            tipo_consulta = ("Escoja la opción del tipo de consulta sobre el grupo escogído:",["Ver todos los datos del grupo","Ver un conjunto de filas específico de un grupo","Ver 1 fila específica","Volver al menú principal"])
+            tipo_consulta = elegir_opciones("Escoja la opción del tipo de consulta sobre el grupo escogido:",["Ver todos los datos del grupo","Ver un conjunto de filas específico de un grupo","Ver 1 fila específica","Volver al menú principal"])
 
             if tipo_consulta == "Volver al menú principal":
-                print("Volviendo al menu principal.")
+                print("Volviendo al menú principal.")
                 break
-            elif tipo_consulta != "Ver todos los datos del grupo" and tipo_consulta != "Ver un conjunto de filas específico de un grupo" and tipo_consulta != "Ver 1 fila específica":
-                print("La opción es inválida, inténtelo de nuevo")
-                continue
 
             num_consulta = elegir_opciones("Escoja la opción para elegir uno de los grupos a consultar:",["Consultar oficinas registradas","Consultar inmuebles registrados","Consultar contratos de propietarios registrados","Consultar las visitas de clientes registrados","Volver a la selección de consultas"])
 
@@ -331,15 +325,15 @@ while True:
             elif tipo_consulta == "Ver 1 fila específica":
                 #Oficina
                 if num_consulta == "Consultar oficinas registradas":
-                    vx = elegir_opciones("Especifique que variable utilizar:",["Id_oficina","Gerente","Agente de venta"])
+                    vx = elegir_opciones("Especifique qué variable utilizar:",["Id_oficina","Gerente","Agente de venta"])
                     if vx == "Id_oficina":
-                        i_Id_oficina = int(input("Ingrese un id de la oficina:"))
+                        i_Id_oficina = int(input("Ingrese un ID de la oficina: "))
                         con_var = [0,i_Id_oficina]
                     elif vx == "Gerente":
-                        i_gerente = input("Ingrese un nombre de gerente:")
+                        i_gerente = input("Ingrese un nombre de gerente: ")
                         con_var = [2,i_gerente]
                     else:
-                        i_agente = input("Ingrese un nombre de agente de venta:")
+                        i_agente = input("Ingrese un nombre de agente de venta: ")
                         con_var = [3,i_agente]
                     d_e = filtrar_filas(oficinas,con_var)
                     consultar(variable_oficina,d_e)
@@ -347,11 +341,11 @@ while True:
                 #Inmueble
                 elif num_consulta == "Consultar inmuebles registrados":
                     tipo = elegir_opciones("Especifique la variable 'tipo':",["Vivienda","Bodega/Local comercial"])
-                    vx = elegir_opciones("Especifique que variable utilizar:",["Id_inmueble","Dirección"])
+                    vx = elegir_opciones("Especifique qué variable utilizar:",["Id_inmueble","Dirección"])
 
                     if vx == "Id_inmueble":
 
-                        i_Id_inmueble = int(input("Ingrese un id de inmueble:"))
+                        i_Id_inmueble = int(input("Ingrese un ID de inmueble: "))
                         con_var = [0,i_Id_inmueble]
 
                     else:
@@ -372,16 +366,16 @@ while True:
                 #Contrato
                 elif num_consulta == "Consultar contratos de propietarios registrados":
 
-                    vx = elegir_opciones("Especifique que variable utilizar:",["Id_contrato","RUT"])
+                    vx = elegir_opciones("Especifique qué variable utilizar:",["Id_contrato","RUT"])
 
                     if vx == "Id_contrato":
 
-                        i_Id_contrato = int(input("Ingrese un id del contrato:"))
+                        i_Id_contrato = int(input("Ingrese un ID del contrato: "))
                         con_var = [0,i_Id_contrato]  
 
                     else:
 
-                        i_rut = input("Ingrese un RUT:")
+                        i_rut = input("Ingrese un RUT: ")
                         con_var = [2,i_rut]
 
                     d_e = filtrar_filas(contratos,con_var)
@@ -389,7 +383,7 @@ while True:
 
                 #Visita
                 elif num_consulta == "Consultar las visitas de clientes registrados":
-                    i_Id_cliente = int(input("Ingrese un id del cliente:"))
+                    i_Id_cliente = int(input("Ingrese un ID del cliente: "))
                     con_var = [0,i_Id_cliente]                        
 
                     d_e = filtrar_filas(clientes,con_var)
@@ -414,7 +408,7 @@ while True:
 
                     oficina = input("Introduzca la dirección de la sucursal de la oficina: ")
                     gerente_oficina = input("Introduzca el nombre del gerente de oficina: ")
-                    agente_venta =input("Introduzca el nombre del agente de venta: ")
+                    agente_venta = input("Introduzca el nombre del agente de venta: ")
 
                     nueva_oficina = [[ingresar_id(oficinas),oficina,gerente_oficina,agente_venta]]
 
@@ -438,13 +432,13 @@ while True:
 
                     direccion = ingresar_direccion("del inmueble")
                     superficie_m2 = int(input("Introduzca la superficie del inmueble (m^2): "))
-                    valor_tasación = float(input("Introduzca el valor de tasación del inmueble (UF): "))
+                    valor_tasacion = float(input("Introduzca el valor de tasación del inmueble (UF): "))
 
                     print("")
                     print("Registro de la información específica del inmueble")
                     print("")
 
-                    tipo_inmueble = elegir_opciones("Indica la opción del tipo de inmueble a registrar: ", ["Vivienda","Bodega/Local comercial"])
+                    tipo_inmueble = elegir_opciones("Indique la opción del tipo de inmueble a registrar: ", ["Vivienda","Bodega/Local comercial"])
 
                     if tipo_inmueble == "Vivienda":
 
@@ -452,13 +446,13 @@ while True:
 
                         id_inmueble = v_bl(inmuebles_tipo1)
 
-                        subtipo_determinado = elegir_opciones("Indica el subtipo de la vivienda:", ["Casa","Departamento"])
+                        subtipo_determinado = elegir_opciones("Indique el subtipo de la vivienda:", ["Casa","Departamento"])
 
-                        estado_determinado = elegir_opciones("Especifíca el estado de la vivienda:", ["Nueva","Usada"])                   
+                        estado_determinado = elegir_opciones("Especifica el estado de la vivienda:", ["Nueva","Usada"])                   
                             
-                        n_habitaciones = int(input("Indica el número de habitaciones: "))
-                        n_baños = int(input("Indica el número de baños: "))
-                        n_cocinas = int(input("Indica el número de cocinas: "))
+                        n_habitaciones = int(input("Indique el número de habitaciones: "))
+                        n_baños = int(input("Indique el número de baños: "))
+                        n_cocinas = int(input("Indique el número de cocinas: "))
 
                         caract_fica = []
                         while True:
@@ -467,29 +461,27 @@ while True:
                                 break
                             caract_fica.append(nueva_características)
 
-
                         print("===============================================")
                         print("Inmueble registrado con éxito: ")
                         print("===============================================")
                         print("")
 
-                        nueva_inmueble = [[id_inmueble,direccion,tipo,subtipo_determinado,estado_determinado,superficie_m2,valor_tasación,n_habitaciones,n_baños,n_cocinas,caract_fica]]
+                        nueva_inmueble = [[id_inmueble,direccion,tipo,subtipo_determinado,estado_determinado,superficie_m2,valor_tasacion,n_habitaciones,n_baños,n_cocinas,caract_fica]]
 
                         consultar(variable_inmueble_tipo1,nueva_inmueble)
 
                         inmuebles_tipo1 = inmuebles_tipo1 + nueva_inmueble
 
-
                     else:
-                        subgrupo_determinado = elegir_opciones("Indica si el inmueble es una bodega o local comercial:", ["Bodega","Local comercial"])
+                        subgrupo_determinado = elegir_opciones("Indique si el inmueble es una bodega o local comercial:", ["Bodega","Local comercial"])
                         
                         id_inmueble = v_bl(inmuebles_tipo2)
 
-                        numero_puertas =  int(input("Indica el número de puertas de acceso: "))
-                        ven_confimada = elegir_opciones("Indica la presencia de ventanas (No/Sí): ", ["No","Sí"])
+                        numero_puertas =  int(input("Indique el número de puertas de acceso: "))
+                        ven_confirmada = elegir_opciones("Indique la presencia de ventanas (No/Sí): ", ["No","Sí"])
                         estructura_determinado = elegir_opciones("Especifica la estructura del inmueble:", ["Acondicionado","Planta libre"])
 
-                        nueva_inmueble = [[id_inmueble,direccion,subgrupo_determinado,superficie_m2,valor_tasación,numero_puertas,ven_confimada,estructura_determinado]]
+                        nueva_inmueble = [[id_inmueble,direccion,subgrupo_determinado,superficie_m2,valor_tasacion,numero_puertas,ven_confirmada,estructura_determinado]]
 
                         consultar(variable_inmueble_tipo2,nueva_inmueble)
 
@@ -519,8 +511,8 @@ while True:
                     while cantidad_telefono < 3:
                         print("Cantidad actual de números de teléfono:",cantidad_telefono)
 
-                        if preguntar_si_no("¿Quiere introducir otro número de teléfono (máximo 3)?:"):
-                            respuesta_telefono = int(input("Introduce otro número de teléfono:"))
+                        if preguntar_si_no("¿Quiere introducir otro número de teléfono (máximo 3)?"):
+                            respuesta_telefono = int(input("Introduce otro número de teléfono: "))
                             telefono.append(respuesta_telefono)
                             cantidad_telefono = cantidad_telefono + 1
                         else:
@@ -528,8 +520,8 @@ while True:
 
                     fecha_contrato = pedir_fecha("en que fue firmado el contrato")
 
-                    if preguntar_si_no("Indique si el plazo en que el contrato debe cumplirse esta definido o no"):
-                        plazo_contrato = int(input("Indique el plazo en 'meses':"))
+                    if preguntar_si_no("Indique si el plazo en que el contrato debe cumplirse está definido o no"):
+                        plazo_contrato = int(input("Indique el plazo en 'meses': "))
 
                     else:
                         plazo_contrato = "Indefinido"
@@ -556,17 +548,17 @@ while True:
 
                     nombre_cliente = input("Ingrese nombre completo del cliente: ")
 
-                    oficina_visitar = int(elegir_id("Ingrese el id disponible de la oficina que el cliente visito:",oficinas))
+                    oficina_visitar = int(elegir_id("Ingrese el ID disponible de la oficina que el cliente visitó:",oficinas))
 
-                    inmueble_elegir = elegir_opciones("Especifique el tipo de inmueble que el cliente le interesa:",["Vivienda","Bodega/Local comercial"])
+                    inmueble_elegir = elegir_opciones("Especifique el tipo de inmueble que al cliente le interesa:",["Vivienda","Bodega/Local comercial"])
 
                     if inmueble_elegir == "Vivienda":
                     
-                        inmueble_interes = elegir_id("Ingrese el id disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo1)
+                        inmueble_interes = elegir_id("Ingrese el ID disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo1)
 
                     else:
                     
-                        inmueble_interes = elegir_id("Ingrese el id disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo2)
+                        inmueble_interes = elegir_id("Ingrese el ID disponible del inmueble que el cliente quiere comprar o arrendar:",inmuebles_tipo2)
 
                     tipo_contrato = elegir_opciones("Especifique el tipo de contrato comercial a realizar:",["Exclusividad","Sin exclusividad"])
 
@@ -585,22 +577,22 @@ while True:
                     else:
                         monto = "Denegado"
 
-                    tipo_operación = elegir_opciones("Especifique el tipo de operación: ",["Venta","Arriendo"])
+                    tipo_operacion = elegir_opciones("Especifique el tipo de operación: ",["Venta","Arriendo"])
 
                     fecha = pedir_fecha("de la visita del cliente")
 
                     comentario = []
 
                     while True:
-                        if preguntar_si_no("¿Quiere agregar algún comentario del cliente?:"):
+                        if preguntar_si_no("¿Quiere agregar algún comentario del cliente?"):
 
-                            comentario_nuevo = input("Ingrese el comentario:")
+                            comentario_nuevo = input("Ingrese el comentario: ")
                             comentario.append(comentario_nuevo)
 
                         else:
                             break
 
-                    nuevo_cliente= [[ingresar_id(clientes),nombre_cliente,oficina_visitar,inmueble_interes,tipo_contrato,monto,tipo_operación,fecha,comentario]]
+                    nuevo_cliente= [[ingresar_id(clientes),nombre_cliente,oficina_visitar,inmueble_interes,tipo_contrato,monto,tipo_operacion,fecha,comentario]]
 
                     consultar(variable_cliente,nuevo_cliente)
                     
@@ -635,7 +627,7 @@ while True:
 
             elif opcion_reporte == "Total de ingresos":
 
-                parametros_ingresos = para_ing([total_ventas_casas,total_arriendos_casa,total_ventas_depto,total_arriendos_depto,total_ventas_bodega,total_arriendos_bodega,total_ventas_local,total_arriendos_local],"todos los inmuebles")
+                parametros_ingresos = para_ing([total_ventas_casas,total_ventas_depto,total_arriendos_casas,total_arriendos_depto,total_ventas_bodega,total_arriendos_bodega,total_ventas_local,total_arriendos_local],"todos los inmuebles")
 
             elif opcion_reporte == "Total de ingresos por ventas":
 
@@ -645,15 +637,15 @@ while True:
             
             elif opcion_reporte == "Total de ingresos por arriendo":
 
-                arriendos = [["Total de arriendos globales",(total_ventas_casas+total_ventas_depto+total_ventas_bodega+total_ventas_local)],["Total de arriendos en casas",total_ventas_casas],["Total de arriendos en departamentos",total_ventas_depto],["Total de arriendos en bodegas",total_ventas_bodega],["Total de arriendos en locales comerciales",total_ventas_local]]
+                arriendos = [["Total de arriendos globales",(total_arriendos_casas+total_arriendos_depto+total_arriendos_bodega+total_arriendos_local)],["Total de arriendos en casas",total_arriendos_casas],["Total de arriendos en departamentos",total_arriendos_depto],["Total de arriendos en bodegas",total_arriendos_bodega],["Total de arriendos en locales comerciales",total_arriendos_local]]
 
                 parametros_ingresos = reporte_v_o(arriendos)
 
             elif opcion_reporte == "Ingresos de la oficina":
                 if parametros_ingresos[2]:
-                    ingreso_gerente = comisión_gerente * parametros_ingresos[0]
-                    ingreso_agente = comisión_agente * parametros_ingresos[0]
-                    ingreso_comisión = comisión_venta * parametros_ingresos[0]
+                    ingreso_gerente = comision_gerente * parametros_ingresos[0]
+                    ingreso_agente = comision_agente * parametros_ingresos[0]
+                    ingreso_comision = comision_venta * parametros_ingresos[0]
 
                     print("Ingresos de la oficina, de una fuente específica:")
                     print("")
@@ -661,18 +653,12 @@ while True:
                     print("Ingresos totales: ", parametros_ingresos[0])
                     print("Ingresos por comisión de gerente: ", ingreso_gerente)
                     print("Ingreso por comisión de agente: ", ingreso_agente)
-                    print("Ingreso por comisión: ", ingreso_comisión)
+                    print("Ingreso por comisión: ", ingreso_comision)
                     
                 else:
-                    print("No se a especificado un ingreso ni su fuente.")
-            
-            else:
-                print("La opción que ha ingresado no es válida")
+                    print("No se ha especificado un ingreso ni su fuente.")
 
     #Salir del sistema
     elif opcion_principal == "Salir del sistema":
         print("Adiós")
         break
-
-    else:
-        print("La opción ingresada es inválida, inténtelo de nuevo")

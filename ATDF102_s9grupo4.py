@@ -98,6 +98,39 @@ def pedir_fecha(contexto):
     año = int(input("Ingrese el año " + contexto + ": "))
     return [dia, mes, año]
 
+# Pedir una lista de datos opcionales (texto o enteros) con append()
+# Si es_entero es True, el primer dato es obligatorio (ej. teléfono del propietario).
+# Maximo=None significa sin límite de elementos.
+def pedir_lista_opcional(mensaje_pregunta, mensaje_dato, maximo, es_entero):
+    lista = []
+    if es_entero:
+        dato = int(input(mensaje_dato))
+        lista.append(dato)
+    while maximo is None or len(lista) < maximo:
+        if preguntar_si_no(mensaje_pregunta):
+            if es_entero:
+                dato = int(input(mensaje_dato))
+            else:
+                dato = input(mensaje_dato)
+            lista.append(dato)
+        else:
+            break
+    return lista
+
+# Mostrar, agregar y confirmar el registro de una nueva fila
+# Cantidad_total sirve cuando el conteo abarca más de un grupo (ej. inmuebles tipo 1 + tipo 2)
+def guardar_y_confirmar(grupo, etiquetas, nueva_fila, nombre_grupo, mensaje_exito="Registro realizado con éxito", cantidad_total=None):
+    consultar(etiquetas, nueva_fila)
+    grupo = grupo + nueva_fila
+    print(mensaje_exito + ": ")
+    print("")
+    if cantidad_total is None:
+        cantidad_total = len(grupo)
+    else:
+        cantidad_total = cantidad_total + len(nueva_fila)
+    print("Número actualizado de " + nombre_grupo + ":", cantidad_total)
+    return grupo
+
 # Filtrar filas en torno a 1 variable
 def filtrar_filas(grupo,posicion_variable_interes):
     resultados = []
@@ -412,16 +445,7 @@ while True:
 
                     nueva_oficina = [[ingresar_id(oficinas),oficina,gerente_oficina,agente_venta]]
 
-                    consultar(variable_oficina,nueva_oficina)
-
-                    oficinas = oficinas + nueva_oficina
-
-                    print("===============================================")
-                    print("Oficina registrada con éxito: ")
-                    print("===============================================")
-                    print("")
-
-                    print("Número actualizado de oficinas:",len(oficinas))
+                    oficinas = guardar_y_confirmar(oficinas,variable_oficina,nueva_oficina,"oficinas","Oficina registrada con éxito")
 
             #Nuevo inmueble
             elif llave_secundaria_registrar == "Nuevo inmueble":
@@ -454,23 +478,11 @@ while True:
                         n_baños = int(input("Indique el número de baños: "))
                         n_cocinas = int(input("Indique el número de cocinas: "))
 
-                        caract_fica = []
-                        while True:
-                            nueva_características = input("Opcionalmente, introduzca al menos 1 característica específica del inmueble, en caso contrario o ya introdujo suficientes características, no escriba nada: ")
-                            if nueva_características == "":
-                                break
-                            caract_fica.append(nueva_características)
-
-                        print("===============================================")
-                        print("Inmueble registrado con éxito: ")
-                        print("===============================================")
-                        print("")
+                        caract_fica = pedir_lista_opcional("¿Quiere agregar una característica específica del inmueble?","Ingrese la característica: ",None,False)
 
                         nueva_inmueble = [[id_inmueble,direccion,tipo,subtipo_determinado,estado_determinado,superficie_m2,valor_tasacion,n_habitaciones,n_baños,n_cocinas,caract_fica]]
 
-                        consultar(variable_inmueble_tipo1,nueva_inmueble)
-
-                        inmuebles_tipo1 = inmuebles_tipo1 + nueva_inmueble
+                        inmuebles_tipo1 = guardar_y_confirmar(inmuebles_tipo1,variable_inmueble_tipo1,nueva_inmueble,"inmuebles","Inmueble registrado con éxito",len(inmuebles_tipo1 + inmuebles_tipo2))
 
                     else:
                         subgrupo_determinado = elegir_opciones("Indique si el inmueble es una bodega o local comercial:", ["Bodega","Local comercial"])
@@ -483,16 +495,8 @@ while True:
 
                         nueva_inmueble = [[id_inmueble,direccion,subgrupo_determinado,superficie_m2,valor_tasacion,numero_puertas,ven_confirmada,estructura_determinado]]
 
-                        consultar(variable_inmueble_tipo2,nueva_inmueble)
+                        inmuebles_tipo2 = guardar_y_confirmar(inmuebles_tipo2,variable_inmueble_tipo2,nueva_inmueble,"inmuebles","Inmueble registrado con éxito",len(inmuebles_tipo1 + inmuebles_tipo2))
 
-                        inmuebles_tipo2 = inmuebles_tipo2 + nueva_inmueble
-
-                        print("===============================================")
-                        print("Inmueble registrado con éxito: ")
-                        print("===============================================")
-                        print("")
-
-                    print("Número actualizado de inmuebles:",len(inmuebles_tipo1 + inmuebles_tipo2))
             #Nuevo contrato
             elif llave_secundaria_registrar == "Nuevo contrato":
 
@@ -506,17 +510,7 @@ while True:
                     nombre_propietario = input("Introduzca el nombre completo del propietario: ")
                     rut_propietario = input("Introduzca el RUT: ")
 
-                    cantidad_telefono = 1
-                    telefono = [int(input("Introduzca el número de contacto del propietario: "))]
-                    while cantidad_telefono < 3:
-                        print("Cantidad actual de números de teléfono:",cantidad_telefono)
-
-                        if preguntar_si_no("¿Quiere introducir otro número de teléfono (máximo 3)?"):
-                            respuesta_telefono = int(input("Introduce otro número de teléfono: "))
-                            telefono.append(respuesta_telefono)
-                            cantidad_telefono = cantidad_telefono + 1
-                        else:
-                            break
+                    telefono = pedir_lista_opcional("¿Quiere introducir otro número de teléfono (máximo 3)?","Introduzca un número de teléfono del propietario: ",3,True)
 
                     fecha_contrato = pedir_fecha("en que fue firmado el contrato")
 
@@ -528,16 +522,7 @@ while True:
 
                     nuevo_contrato = [[ingresar_id(contratos),nombre_propietario,rut_propietario,telefono,fecha_contrato,plazo_contrato]]
 
-                    consultar(variable_contrato,nuevo_contrato)
-                    
-                    contratos = contratos + nuevo_contrato
-
-                    print("===============================================")
-                    print("Contrato registrado con éxito: ")
-                    print("===============================================")
-                    print("")
-
-                    print("Número actualizado de contratos:",len(contratos))
+                    contratos = guardar_y_confirmar(contratos,variable_contrato,nuevo_contrato,"contratos","Contrato registrado con éxito")
 
             #Nueva visita del cliente
             elif llave_secundaria_registrar == "Nueva visita":
@@ -581,29 +566,11 @@ while True:
 
                     fecha = pedir_fecha("de la visita del cliente")
 
-                    comentario = []
-
-                    while True:
-                        if preguntar_si_no("¿Quiere agregar algún comentario del cliente?"):
-
-                            comentario_nuevo = input("Ingrese el comentario: ")
-                            comentario.append(comentario_nuevo)
-
-                        else:
-                            break
+                    comentario = pedir_lista_opcional("¿Quiere agregar algún comentario del cliente?","Ingrese el comentario: ",None,False)
 
                     nuevo_cliente= [[ingresar_id(clientes),nombre_cliente,oficina_visitar,inmueble_interes,tipo_contrato,monto,tipo_operacion,fecha,comentario]]
 
-                    consultar(variable_cliente,nuevo_cliente)
-                    
-                    clientes = clientes + nuevo_cliente
-
-                    print("===============================================")
-                    print("Cliente registrado con éxito: ")
-                    print("===============================================")
-                    print("")
-
-                    print("Número actualizado de clientes:",len(clientes))
+                    clientes = guardar_y_confirmar(clientes,variable_cliente,nuevo_cliente,"clientes","Cliente registrado con éxito")
 
             elif llave_secundaria_registrar == "Volver al menú principal":
                 print("Volviendo al menú principal")

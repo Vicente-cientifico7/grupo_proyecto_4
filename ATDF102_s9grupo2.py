@@ -515,7 +515,7 @@ while True:
 
                         tipo = "Vivienda"
 
-                        id_inmueble = v_bl(inmuebles_tipo1) # Asigna ID disponible 102, 103...
+                        id_inmueble = v_bl(inmuebles_tipo1) # Asigna ID disponible 10X
 
                         subtipo_determinado = elegir_opciones("Indique el subtipo de la vivienda:", ["Casa","Departamento"])
 
@@ -535,7 +535,7 @@ while True:
                     else:
                         subgrupo_determinado = elegir_opciones("Indique si el inmueble es una bodega o local comercial:", ["Bodega","Local comercial"])
                         
-                        id_inmueble = v_bl(inmuebles_tipo2) # Asigna ID disponible 202, 203...
+                        id_inmueble = v_bl(inmuebles_tipo2) # Asigna ID disponible 20X
 
                         numero_puertas =  int(input("Indique el número de puertas de acceso: "))
                         ven_confirmada = elegir_opciones("Indique la presencia de ventanas (No/Sí): ", ["No","Sí"])
@@ -551,7 +551,6 @@ while True:
 
                 if acceso_ingresar(len(contratos), contrato_max, "contratos"):
 
-                    #Información del propietario que ofrecerá el inmueble
                     print("Registro de información del propietario y de su contrato en el que ingresó su inmueble")
                     print("")
 
